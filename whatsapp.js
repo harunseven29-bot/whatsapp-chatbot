@@ -61,6 +61,10 @@ const PERSISTENT_AUTH_BASE = resolvePersistentAuthBase();
 const processedMessageIds = new Map();
 const MESSAGE_DEDUPE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
+// Optional: ignore messages older than N seconds (e.g. redelivered after a restart,
+// when the in-memory dedupe cache is empty). 0 / unset = disabled (default).
+const MAX_MESSAGE_AGE_SEC = Math.max(0, parseInt(process.env.MAX_MESSAGE_AGE_SEC || '0', 10) || 0);
+
 setInterval(() => {
   const now = Date.now();
   for (const [key, ts] of processedMessageIds.entries()) {
@@ -442,6 +446,15 @@ async function startWhatsAppClient(clientId, isReconnect = false) {
 
           if (!userText || typeof userText !== 'string' || userText.trim().length === 0) {
             continue;
+          }
+
+          // Skip stale messages if MAX_MESSAGE_AGE_SEC is configured
+          if (MAX_MESSAGE_AGE_SEC > 0) {
+            const ts = Number(msg.messageTimestamp?.low ?? msg.messageTimestamp ?? 0);
+            if (ts > 0 && (Date.now() / 1000 - ts) > MAX_MESSAGE_AGE_SEC) {
+              console.log(`[${clientId}] ⏭️ Eski mesaj atlandı (${Math.round(Date.now() / 1000 - ts)}s önce)`);
+              continue;
+            }
           }
 
           // Deduplicate incoming messages per client and message ID
