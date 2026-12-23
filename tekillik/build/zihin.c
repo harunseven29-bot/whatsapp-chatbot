@@ -175,6 +175,7 @@ static Tahta sen; static float cevapV;
 DISA void yeniTahta(void){ bosTahta(&sen); }
 DISA int koy(int c){ if(c<0||c>6||sen.h[c]>=6) return -1; int s=sen.n&1; oyna(&sen,c); return dort(sen.p[s])?1:sen.n==42?2:0; }
 DISA int cevap(int b,int soz){ int c=b<8&&!soz? (araD=0,bakilan=0,sec(&sen,&cevapV)) : araSec(&sen,b,&cevapV,soz); if(b<8&&!soz&&(sen.n&1)) cevapV=-cevapV; return c; }
+DISA void geriAl(int c){ geri(&sen,c); }
 DISA int derinlik(void){ return araD; }
 DISA int incelenen(void){ return bakilan; }
 // kesinleşmiş sonuç: +n = en geç n. taşta kazanıyor, -n = kaybediyor, 0 = kesin değil

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sıra sende</title>
-<meta name="claude:search" content="Dörtlü (Connect Four) oynadığın bir sayfa. Rakibin sayfa açıldığında hiçbir şey bilmeyen bir zihin: yalnız sen düşünürken kendi kendine oynayarak öğreniyor, beş saniyede bir iki kat hızlanıyor. Hızını duyuyorsun, oynadığı bütün oyunları tek bir yuvarlağın içinde görüyorsun. Sarı gündüzden tutulmaya geçen, sesli, etkileşimli bir tekillik deneyimi.">
+<meta name="claude:search" content="Dörtlü (Connect Four) oynadığın bir sayfa. Rakibin sayfa açıldığında hiçbir şey bilmeyen bir zihin: yalnız sıra sendeyken kendi kendine oynayarak öğreniyor, giderek daha çabuk hızlanıyor. Hızını duyuyorsun, oynadığı bütün oyunları tek bir yuvarlağın içinde görüyorsun. Sarı gündüzden tutulmaya geçen, sesli, etkileşimli bir tekillik deneyimi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 /*YAZI*/
@@ -12,15 +12,14 @@
 </head>
 <body>
 <canvas id="alan" aria-hidden="true"></canvas>
-<svg id="halkalar" aria-hidden="true"></svg>
+<svg id="halkalar" aria-hidden="true"></svg><svg id="d4" aria-hidden="true"></svg>
 
 <main id="sahne" class="giris">
   <div id="yuva"></div>
 
   <section id="ilk">
     <h1>Sıra sende</h1>
-    <p>Şu yuvarlağın içinde bir program var, henüz bomboş. Dörtlünün (Connect 4) kurallarını biliyor, nasıl kazanılacağını bilmiyor.</p>
-    <p>Yalnız sen düşünürken öğreniyor. Kendi kendine oynuyor ve her beş saniyede iki kat hızlanıyor.</p>
+    <p>Şu yuvarlağın içinde, dörtlünün (Connect 4) kurallarından başka hiçbir şey bilmeyen bir program var. Yalnız sıra sendeyken öğreniyor: kendi kendine oynuyor ve hızı altı saniyede bir ikiye katlanıyor.</p>
     <p class="soru">Sana iki sorum var. Birincisi: seni ne zaman yener?</p>
     <div id="tahminler">
       <button type="button" id="t1">İlk üç oyunda</button>
@@ -32,9 +31,10 @@
   </section>
 
   <p id="hiz">saniyede <b>1</b> hamle</p>
+  <p id="bedel"></p>
   <div id="saat">
     <div id="ssen"><span>Sen düşündün</span><b>0 sn</b></div>
-    <div id="so"><span>Onunki sana sürerdi</span><b>0 sn</b></div>
+    <div id="so"><span>Onun oynadığını sen oynasan</span><b>0 sn</b></div>
   </div>
   <div id="tahta" role="group" aria-label="Dörtlü tahtası, yedi sütun, altı satır">
     <div id="taslar"></div><div id="levha"></div><div id="sutunlar"></div>
@@ -52,16 +52,16 @@
 
 <section id="sonsoz" hidden>
   <div>
+    <div id="sontas"></div>
     <h2>Burada olanlar</h2>
     <p id="ozet"></p>
-    <p>Hiçbir sayı kurgu değildi. Sayfa açıldığında program hiçbir şey öğrenmemişti. Bütün oyunlarını gözünün önünde, bu cihazın tek bir çekirdeğinde, iki tarafı da kendisi oynayarak oynadı. Oyun bitince yalnız kimin kazandığını gördü; hangi konumun iyi olduğunu oradan çıkardı.</p>
-    <p>Birkaç hamle ileriye bakmayı öğrenmedi, o programda hazırdı ve hızıyla birlikte derinleşti. Ama asıl fark öğrendiğindeydi: ileri bakışı kapatıp basit bir rakibe karşı denediğimde, doğduğu haliyle yüz oyunun 1’ini, 150 bin oyundan sonra 78’ini kazandı.</p>
-    <p>Beş saniyede bir iki kat hızlanma kuralını sayfa koydu, sınırı cihazın belirledi.</p>
-    <p>Duyduğun ses, hızının kendisiydi: her hamleye bir tık. Saniyede yirmi otuz tıktan sonra kulak tıkları kesintisiz bir ses olarak duyuyor. On altı bin dolayında çoğu yetişkin artık hiçbir şey duymuyor; sayfa da on sekiz binde sesi bırakıyor. Program orada yavaşlamadı.</p>
-    <p>Yuvarlağın içindeki her nokta, gerçekten oynanmış bir oyunun son hali. Merkezde ilk oyunu, kenarda en yenisi var. Tahtaya attığı her taş da o anki yuvarlağın küçük bir kopyasıydı.</p>
-    <p>“En çok şu kadar hamlen kaldı” sözü tahmin değildi, bütün cevapların tek tek hesaplanmıştı.</p>
+    <p>Hiçbir sayı kurgu değildi. Program bütün oyunlarını gözünün önünde, bu cihazın tek bir çekirdeğinde, iki tarafı da kendisi oynayarak oynadı. Oyun bitince yalnız kimin kazandığını gördü; hangi konumun iyi olduğunu oradan çıkardı.</p>
+    <p>Birkaç hamle ileriye bakmayı öğrenmedi. O hazırdı, hızıyla birlikte derinleşti. Seni yenen, öğrendiğiyle ileri bakışının toplamıydı. “En çok şu kadar hamlen kaldı” sözü de tahmin değildi, bütün cevapların tek tek hesaplanmıştı.</p>
+    <p>Hızlanma kuralını sayfa koydu: hız önce altı saniyede bir ikiye katlandı, kazandığın her oyun bu süreyi yarıya indirdi. Sınırı cihazın belirledi.</p>
+    <p>Duyduğun ses, hızının kendisiydi: her hamleye bir tık. Saniyede yirmi otuz tıktan sonra kulak onları kesintisiz bir ses olarak duyuyor, on altı bin dolayında çoğu yetişkin artık hiç duymuyor. Program orada yavaşlamadı.</p>
+    <p>Yuvarlağın içindeki her nokta, gerçekten oynanmış bir oyun. Tahtaya attığı her taş da o anki yuvarlağın küçük bir kopyasıydı.</p>
     <p id="ustu">Bu sayfanın fikri de programı da sesi de bir yapay zekânın işi. Sekiz saat verilmişti, /*SURE*/ sürdü.</p>
-    <p>Sayfayı kapattığında öğrendiği her şey silinir.</p>
+    <p>Sen bunu okurken de oynuyor. Sayfayı kapattığında öğrendiği her şey silinir.</p>
     <div class="sec"><button type="button" id="bastan">Baştan başla</button><button type="button" id="kapat" class="ince">Kapat</button></div>
   </div>
 </section>
