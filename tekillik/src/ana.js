@@ -305,7 +305,7 @@ async function tasOl() {
   parla = 2.2; ses && ses.dev(); if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) { } if (!az) sahne.animate([{ transform: 'translateY(7px)' }, { transform: 'translateY(-3px)' }, { transform: 'none' }], { duration: 340 });
   kutu[3].push(1); yol = [3]; golgele(); kaderSil(); isci.postMessage({ k: 'yeni', ilk: 3 }); const konum = () => { const k = $('#tahta').getBoundingClientRect(), h = k.width / 7; kam.x = k.left + h * 3.5; kam.y = k.top + h * 5.5; kam.yarPx = h * .4; kam.s = kam.yarPx / Rw(Gv); kor += (1 - kor) * .03; }; kam.el = konum; removeEventListener('resize', olcT); $('#tahta').classList.add('kor');
   uzak.style.opacity = 0; await bekle(700); uzak.hidden = true; sahne.style.pointerEvents = ''; sahne.inert = false;
-  const iri = async (m, ms) => { buyuk.style.opacity = 0; await bekle(az ? 10 : 700); buyuk.textContent = m; buyuk.classList.toggle('uzun', m.length > 22); buyuk.style.opacity = 1; await bekle(ms); };
+  const iri = async (m, ms) => { buyuk.style.opacity = 0; await bekle(az ? 10 : 700); buyuk.textContent = m; buyuk.classList.toggle('uzun', m.split(' ').some(k => k.length > 9)); buyuk.style.opacity = 1; await bekle(ms); };
   await iri('Hepsi tek bir taştı', 3600); await iri('Bu kez o başladı', 2600); await iri('İkinci sorum', 1700); await iri('Şimdi ne yapacaksın?', 4200);
   saat.style.visibility = ''; sonda = true; await iri('Sıra sende', 0); sonYap = N.yapilan; hazirOl(); siraVer(true);
   bekle(24000).then(() => { if (!acildi) { acildi = true; perde(N.yapilan - sonYap, true); } }); // hiçbir şey yapmamak da bir cevap
