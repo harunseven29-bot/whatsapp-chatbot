@@ -1,0 +1,26 @@
+# Yalnız turk-dugumu/dist klasörünü GitHub Pages'e koyar; sohbet botunun dosyaları siteye girmez.
+name: Türk düğümü sitesi
+on:
+  push:
+    branches: [main]
+    paths: ['turk-dugumu/dist/**', '.github/workflows/turk-dugumu.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: turk-dugumu/dist
+      - id: pages
+        uses: actions/deploy-pages@v5
