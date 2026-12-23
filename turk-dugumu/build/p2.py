@@ -1,12 +1,16 @@
 from motifs import *; from runes import *
 W=196
-C=dict(ü=0x10C07,z=0x10C14,A=0x10C00,k2=0x10C1A,t2=0x10C45,ng=0x10C2D,r2=0x10C3C,i=0x10C03,s1=0x10C3D,r1=0x10C3A,y1=0x10C16,g1=0x10C0D,y2=0x10C18,q=0x10C34,l1=0x10C1E,nt=0x10C26,uq=0x10C38,d1=0x10C11,n2=0x10C24,o=0x10C06,n1=0x10C23,m=0x10C22,s2=0x10C3E,ch=0x10C32,p=0x10C2F,b1=0x10C09)
-TXT="ü z A : k2 ü k2 : t2 ng r2 i : s1 r1 A : y1 g1 z : y2 r2 : q i l1 nt uq d1 A : k2 n2 : r1 A : k2 i s2 i : o g1 l1 i : q i l1 n1 m s2 : k2 i s2 i : o g1 l1 nt A : ü z A : A ch m : A p m : b1 o m n1 : q g1 n1 : s2 t2 m i : q g1 n1 : o l1 r1 m s1".split()
-WOLF='''<path fill="{F}" d="M20 33 L30 34 L28 44 L31 58 L25 58 L22 46Z M52 34 L60 34 L59 46 L62 58 L56 58 L53 46Z"/>
-<path fill="{B}" d="M70 -6 L74 2 L80 6 L92 11 L93 15 L86 18 L79 17 L76 22 L74 32 L67 38 L67 58 L60 58 L60 40 Q46 40 34 36 L26 40 L22 47 L20 58 L13 58 L14 46 L10 36 L4 42 Q-4 50 -10 48 L-14 52 Q-14 36 0 28 Q8 18 24 17 Q42 19 52 14 L60 5 L66 1Z"/>
-<path fill="{L}" d="M74 11 L86 15 L80 17 L76 19 L70 31 L64 36 L60 37 L62 26 L68 16Z"/><path fill="{walnut}" d="M90 10 L94 11 L93 14 L90 13Z"/><rect x="75" y="6" width="3" height="2" fill="{weld}"/>
-<path stroke="{L}" stroke-width="1.2" fill="none" d="M30 21 l6 3 M38 21 l6 2 M24 26 l6 2 M46 19 l5 2"/>'''
-def wolf(): return outline(pad(svg(114,72,'<g transform="translate(17 10)">'+WOLF.replace('{F}','{indigo}').replace('{B}','{grey}').replace('{L}','{ivory}')+'</g>'),1),'navy')
+C=dict(ü=0x10C07,z=0x10C14,A=0x10C00,k2=0x10C1A,t2=0x10C45,ng=0x10C2D,r2=0x10C3C,i=0x10C03,s1=0x10C3D,r1=0x10C3A,y1=0x10C16,g1=0x10C0D,y2=0x10C18,q=0x10C34,l1=0x10C1E,nt=0x10C26,uq=0x10C38,d1=0x10C11,n2=0x10C24,o=0x10C06,n1=0x10C23,m=0x10C22,s2=0x10C3E,ch=0x10C32,p=0x10C2F,b1=0x10C09,b2=0x10C0B,l2=0x10C20,g2=0x10C0F,lt=0x10C21,d2=0x10C13)
+# Kül Tigin, kuzey yüzü: körür közüm körmez teg, bilir biligim bilmez teg boltı. özüm sakıntım.
+# öd teŋri yaşar, kişi oglı kop ölgeli törümiş.
+TXT="k2 ü r2 r2 : k2 ü z m : k2 ü r2 m z t2 g2 : b2 i l2 r2 : b2 i l2 g2 m : b2 i l2 m z t2 g2 : b1 o lt i : ü z m : s1 q nt m : ü d2 : t2 ng r2 i : y1 s1 r1 : k2 i s2 i : o g1 l1 i : uq o p : ü l2 g2 l2 i : t2 ü r2 m s2 :".split()
+KURT='''<path fill="{grey}" d="M12 62 Q-3 66 -4 53 Q-1 48 1 52 Q4 58 12 54Z"/>
+<path fill="{grey}" d="M25 12 L26 0 L31 7 L36 2 L38 10 L47 15 L49 17 L48 20 L41 22 L38 23 L40 32 Q42 42 40 52 L41 67 L45 71 L34 71 L33 54 L29 60 L30 67 L34 71 L14 71 Q5 67 7 54 Q8 38 18 27 Q24 20 25 12Z"/>
+<path fill="{dgrey}" d="M27 3 L30 8 L27 11Z M8 54 Q9 40 18 29 L22 27 Q12 42 12 58 Q12 66 17 71 L14 71 Q5 67 8 54Z M29 60 L33 54 L34 71 L30 67Z M-4 53 Q-1 48 1 52 L2 58 Q-2 58 -4 53Z"/>
+<path fill="{ivory}" d="M36 15 L46 17 L47 20 L41 22 L37 23 L39 33 Q40 42 38 48 L35 52 Q32 40 32 30 Q31 21 36 15Z"/>
+<path fill="{walnut}" d="M46 14 h4 v3 h-4z M39 18 h6 v1.200 h-6z M35 11 h3 v2.200 h-3z"/><rect x="35" y="11" width="1.500" height="2.200" fill="{weld}"/>
+<path fill="none" stroke="{dgrey}" stroke-width="1.200" d="M17 58 Q21 48 28 50 M37 66 v5 M20 38 l4 -4 M18 46 l4 -4"/>'''
+def kurt(): return outline(pad(svg(58,74,KURT,'-6 -1 58 74')),'walnut')
 def p2():
     H=258
     a=svg(W,H,'''<rect width="196" height="258" fill="{sky}"/>
@@ -41,7 +45,7 @@ def p2():
     print('rün sütunu',len(cols),max(c[-1][1] for c in cols))
     stamp(a,st,56,12)
     # bozkurt + insan
-    wf=wolf(); stamp(a,wf,-39,96)
+    stamp(a,kurt(),0,100)
     man=svg(46,104,'''<path fill="{walnut}" d="M13 84 h9 v10 h-12z M25 84 h9 l3 10 h-12z"/><path fill="{madder}" d="M12 28 L34 28 L38 84 L8 84Z"/><path fill="{weld}" d="M8 78 h30 v4 h-30z M10 54 h27 v4 h-27z"/><path fill="{ivory}" d="M21 28 h4 v26 h-4z M21 58 h4 v20 h-4z"/>
     <path fill="{madder}" d="M13 28 L4 16 L-1 4 L4 2 L11 14 L20 28Z M32 28 L38 44 L36 56 L31 56 L32 44Z"/><path fill="{rose}" d="M-1 -4 h5 v7 h-5z M31 56 h5 v5 h-5z M17 12 h12 v14 h-12z"/>
     <path fill="{walnut}" d="M25 10 h6 v26 h-4 v-14z M17 21 h5 v2 h-5z M19 15 h2 v2 h-2z"/><path fill="{turq}" d="M14 12 L16 2 L23 -5 L30 2 L32 12Z"/><path fill="{ivory}" d="M13 10 h20 v4 h-20z"/>''','-3 -8 46 104')

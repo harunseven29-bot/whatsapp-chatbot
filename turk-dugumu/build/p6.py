@@ -15,15 +15,17 @@ def kagni():
     front=outline(pad(svg(90,68,'<g transform="translate(4 12)">'+ox('camel','ivory','rose')+'</g>')),'walnut'); stamp(a,front,54,38)
     # kağnı
     k=svg(92,70,'''<path fill="{brown}" d="M2 40 H92 V44 H2Z M8 20 h3 v20 h-3z M58 20 h3 v20 h-3z M33 18 h3 v22 h-3z"/>
-    <path fill="{grey}" d="M12 34 h40 l6 3 l-6 3 h-40z M14 27 h40 l6 3 l-6 3 h-40z"/><path fill="{weld}" d="M48 34 h2 v6 h-2z M50 27 h2 v6 h-2z"/>
-    <path fill="{madder}" d="M8 26 Q20 14 36 18 Q50 14 58 26 L56 31 Q46 24 40 30 Q28 24 22 31 L10 33Z"/><path stroke="{weld}" stroke-width="1.6" fill="none" d="M10 28 Q22 18 36 22 T56 28"/>
+    <path fill="{weld}" d="M6 33 h50 v6 h-50z M6 25 h46 v6 h-46z M8 18 h38 v6 h-38z"/><path fill="{grey}" d="M56 33 q9 0 13 3 q-4 3 -13 3z M52 25 q9 0 13 3 q-4 3 -13 3z M46 18 q9 0 13 3 q-4 3 -13 3z"/><path fill="{brown}" d="M53 33 h2 v6 h-2z M49 25 h2 v6 h-2z M43 18 h2 v6 h-2z"/>
+    <path fill="{madder}" d="M4 28 Q8 12 26 11 Q40 9 43 18 L44 27 Q40 24 36 31 Q28 26 24 34 Q16 30 4 34Z"/><path stroke="{weld}" stroke-width="1.6" fill="none" d="M6 24 Q12 15 26 15 Q36 14 41 20"/><path stroke="{ivory}" stroke-width="1.2" fill="none" d="M5 29 Q14 23 26 22 Q36 21 42 25"/>
     <circle cx="33" cy="50" r="17" fill="{walnut}"/><circle cx="33" cy="50" r="14.5" fill="{brown}"/><path fill="{walnut}" d="M18 49 h30 v2.4 h-30z M24 40 h2 v20 h-2z M40 40 h2 v20 h-2z"/><circle cx="33" cy="50" r="3" fill="{weld}"/>''')
     stamp(a,outline(pad(k),'walnut'),-17,36)
     # kadın, sırtında bebek
     w=svg(44,78,'''<path fill="{walnut}" d="M14 66 h7 l4 6 h-11z M26 64 h7 l4 6 h-10z"/><path fill="{indigo}" d="M14 26 L28 24 L36 66 H10Z"/><path fill="{madder}" d="M16 40 L32 38 L36 62 L16 64Z"/><path fill="{weld}" d="M16 58 l20 -2 v3 l-20 2z"/>
-    <path fill="{indigo}" d="M26 26 L38 38 L43 36 L44 39 L37 43 L25 34Z"/><path fill="{ivory}" d="M14 8 Q16 0 24 1 Q32 2 31 12 L28 24 L12 28 L8 22Z"/><path fill="{rose}" d="M25 6 h7 v10 h-6z"/><rect x="29" y="9" width="2" height="2" fill="{walnut}"/>
+    <path fill="{indigo}" d="M26 26 L38 38 L43 36 L44 39 L37 43 L25 34Z"/><path fill="{ivory}" d="M14 8 Q16 0 24 1 Q32 2 31 12 L28 24 L12 28 L8 22Z"/><path fill="{rose}" d="M25 6 h6 v3 l3 4 h-3 v5 h-5z"/><path fill="{walnut}" d="M28 9 h2 v2 h-2z M27 7 h4 v1 h-4z"/>
     <path fill="{weld}" d="M4 24 Q2 14 10 18 L16 26 L16 44 Q4 44 4 24Z"/><circle cx="8" cy="20" r="4.4" fill="{rose}"/><path fill="{madder}" d="M3 20 Q4 13 10 15 L12 18 L6 18Z"/>''')
-    stamp(a,outline(pad(w),'walnut'),141,28)
+    stamp(a,outline(pad(w),'walnut'),148,28)
+    # yular: kadının elinden öküzün burnuna
+    ip=svg(W,H,'<path fill="none" stroke="{madder}" stroke-width="1.7" d="M190 66 Q160 90 136 69"/>'); ust=np.zeros((H,W),bool); ust[:,150:180]=True; m=(ip>=0)&~(ust&(a!=IX['white'])&(a!=IX['sky'])&(a!=IX['indigo'])&(a!=IX['rose'])&(a!=IX['orange'])); a[m]=ip[m]
     return a
 def kocatepe():
     H=146

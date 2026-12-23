@@ -11,7 +11,7 @@ const SesKur=(ctx,cikis)=>{
   const MK={husey:[0,8,13,22,31,39,44],ussak:[0,7,13,22,31,35,44],hicaz:[0,5,17,22,31,35,44],rast:[0,9,17,22,31,40,48],bozkir:[0,13,22,31,44],nihav:[0,9,13,22,31,35,44]};
   const D3=146.83; const hz=(m,d,kok=D3)=>{const s=MK[m],n=s.length;return kok*2**((s[((d%n)+n)%n]+53*Math.floor(d/n))/53)};
   // bağlama: Karplus-Strong tel, üç tel hafif akortsuz
-  const telB=new Map(); const tel=(f,par=.5)=>{const k=f.toFixed(1)+par; if(telB.has(k))return telB.get(k); const sn=2.4,n=Math.floor(SR*sn),b=ctx.createBuffer(1,n,SR),o=b.getChannelData(0);
+  const telB=new Map(); const tel=(f,par=.5)=>{par=Math.round(par*6)/6;const k=f.toFixed(1)+par; if(telB.has(k))return telB.get(k); const sn=2.4,n=Math.floor(SR*sn),b=ctx.createBuffer(1,n,SR),o=b.getChannelData(0);
     for(const[det,g]of[[1,.5],[1.0021,.32],[.9984,.28]]){const P=SR/(f*det)-.5,N=Math.floor(P),fr=P-N,ln=new Float32Array(N+2);let lp=0;for(let i=0;i<N+1;i++){const w=rnd()*2-1;lp+=(w-lp)*(.35+.6*par);ln[i]=lp*(i<N*.14||i>N*.5?1:.55)}let p=0,prev=0;const dec=.9965**(110/f)*.9992;for(let i=0;i<n;i++){const a=ln[p],b2=ln[(p+1)%(N+1)],v=a*(1-fr)+b2*fr;const y=(v*.55+prev*.45)*dec;prev=v;o[i]+=v*g;ln[p]=y;p=(p+1)%(N+1)}}
     let mx=0;for(let i=0;i<n;i++)mx=Math.max(mx,Math.abs(o[i]));for(let i=0;i<n;i++)o[i]*=.8/mx*Math.min(1,(n-i)/(SR*.2)); telB.set(k,b);return b};
   const govde=ctx.createBiquadFilter();govde.type='peaking';govde.frequency.value=330;govde.Q.value=1.1;govde.gain.value=5;const tiz=ctx.createBiquadFilter();tiz.type='highshelf';tiz.frequency.value=2700;tiz.gain.value=-8;govde.connect(tiz);tiz.connect(K.saz);
@@ -72,7 +72,7 @@ const SesKur=(ctx,cikis)=>{
   const adim=(simdi,ufuk)=>{ // [simdi, ufuk) aralığını planla
     if(!tO){tO=eT=simdi+.05;yatakSet(S.y||{},simdi,1.2)}
     if(bek){const k=bek;bek=null;gec(k,simdi+.06)}
-    const u=60/S.bpm;
+    const u=60/S.bpm; if(tO<simdi-.25)tO=simdi+.02; if(eT<simdi-.25)eT=simdi+.02; // sekme takıldıysa birikeni yığma
     while(tO<ufuk){ const t=Math.max(tO,simdi); let hiz=1; if(ad==='kocatepe')hiz=Math.min(1.35,.5+(t-girT)*.045);
       if(S.v)for(const[k,a,v]of S.v(olcu)){const q=t+k*u*(ad==='canakkale'?1+Math.min(1.4,(t-girT)*.03):1)+rnd()*.006;const w=v*(ad==='kocatepe'?hiz:1)*(ad==='canakkale'?Math.max(.12,1-(t-girT)*.035):1);a==='d'?davul(q,w,ad==='canakkale'?46:60):a==='c'?cubuk(q,w):a==='b'?bendir(q,w):nal(q,w)}
       if(S.tel){const f=(S.kok||D3)>D3?D3:D3; for(const k of S.o===9?[0,2,4,6]:S.o===6?[0,3]:S.o===10?[0,5]:[0,4]){saz(t+k*u,f/2,.26,.7);if(k)saz(t+k*u+.012,f/2*2**(31/53),.13,.5)}}
@@ -85,10 +85,10 @@ const SesKur=(ctx,cikis)=>{
     if(S.c==='yok'){eT=Math.max(eT,ufuk); if(ad==='canakkale'&&simdi-girT>5&&!S.o1){S.o1=1;ney(simdi+.1,hz('nihav',4,D3),4.6,.20);ney(simdi+5.2,hz('nihav',3,D3),2.4,.17);ney(simdi+7.8,hz('nihav',0,D3),6,.17)}}
     Y.dog&&Y.dog.frequency.setTargetAtTime(D3/2*[8,9,10,12,10,9,8,6][Math.floor(simdi/1.7)%8],simdi,.09);
   };
-  return{ana,K,adim,gec:k=>{if(k!==ad&&B[k]){if(k==='canakkale')B.canakkale.o1=0;bek=k}},ad:()=>ad,kirkit,ilmek,cekme,davul,saz,hz,ney,tas,duduk,D3};
+  return{ana,K,adim,gec:k=>{if(!B[k])return;if(k!==ad&&k==='canakkale')B.canakkale.o1=0;bek=k===ad?null:k},ad:()=>ad,kirkit,ilmek,cekme,davul,saz,hz,ney,tas,duduk,D3};
 };
 const Ses=(()=>{ let ctx=null,m=null,cik=null,zam=0,acik=false,istek='giris',sonK=0,birikim=0,ritim=0;
-  const kur=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ctx=new C();cik=ctx.createGain();cik.gain.value=0;cik.connect(ctx.destination);m=SesKur(ctx,cik);m.gec(istek);return true};
+  const kur=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;try{navigator.audioSession.type='playback'}catch{}ctx=new C();cik=ctx.createGain();cik.gain.value=0;cik.connect(ctx.destination);m=SesKur(ctx,cik);m.gec(istek);return true};
   const don=()=>{if(!acik||ctx.state!=='running')return;m.adim(ctx.currentTime,ctx.currentTime+.32)};
   return{ get acik(){return acik},
     basla(){ if(!ctx&&!kur())return; ctx.resume(); if(acik)return; acik=true; cik.gain.cancelScheduledValues(ctx.currentTime);cik.gain.setTargetAtTime(.95,ctx.currentTime,.25); clearInterval(zam);zam=setInterval(don,90); },
@@ -96,6 +96,8 @@ const Ses=(()=>{ let ctx=null,m=null,cik=null,zam=0,acik=false,istek='giris',son
     gizle(g){ if(ctx&&acik){g?ctx.suspend():ctx.resume()} },
     bolum(k){ istek=k; if(m)m.gec(k); },
     ilmek(a,b){ if(!acik||istek==='canakkale')return; const t=ctx.currentTime; birikim+=b-a; if(birikim>1.5&&t-sonK>.055){ m.ilmek(t+.01,.10+Math.random()*.09); if(birikim>16||t-ritim>.62&&birikim>5){ if(t-ritim>.30){m.kirkit(t+.02,.38+Math.random()*.16);ritim=t;birikim=0} } sonK=t; } },
+    vur(){ if(!acik)return; const t=ctx.currentTime; if(t-ritim>.09){ritim=t;m.kirkit(t+.005,.62)} },
+    uyan(){ if(acik&&ctx&&ctx.state!=='running')ctx.resume() },
     cek(){ if(acik)m.cekme(ctx.currentTime+.75); },
     son(){ if(!acik)return; const t=ctx.currentTime; m.kirkit(t+.05,.9);m.kirkit(t+.42,.8);m.davul(t+.8,.8,52);m.saz(t+.8,m.D3/2,.8,2.4);m.saz(t+.83,m.D3,.7,2.4);m.saz(t+.86,m.hz('husey',4),.55,2.4); this.bolum('bitti'); },
     ucus(){ this.bolum('ucus'); } };

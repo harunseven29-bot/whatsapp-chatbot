@@ -1,8 +1,9 @@
 from motifs import *; from runes import *
 W=196
-ASKER='''<path fill="{c}" d="M14 -3 L16 -7 Q22 -11 28 -7 L31 -3 L31 0 L29 0 L30 4 L32 6 L30 7 L30 11 L25 13 L25 15 L30 17 L33 24 L40 25 L41 29 L32 30 L31 40 L32 48 L38 58 L39 70 L46 72 L46 75 L34 75 L32 61 L25 50 L20 60 L12 70 L14 76 L9 78 L5 69 L13 57 L17 46 L17 34 L10 34 Q7 26 10 18 L16 16 L19 14 L18 11 L15 7 L15 0 L12 0Z"/>
-<path fill="{c}" d="M38 31 L40 30 L8 -20 L6 -30 L5 -20 L2 -18Z"/>'''
-def asker(c='warp'): return svg(50,112,ASKER.replace('{c}','{%s}'%c),'0 -32 50 112')
+GOVDE='''<path fill="{c}" d="M11 -1 L11 -5 L13 -9 Q16 -14 22 -14 Q28 -14 31 -9 L33 -5 L33 -1 L30 0 L30 2 L31 5 L33 8 L31 9 L31 12 L26 14 L26 16 L31 18 L34 25 L41 27 L42 31 L33 32 L32 40 L33 48 L39 58 L40 71 L47 73 L47 76 L34 76 L32 62 L25 51 L20 61 L12 71 L14 77 L9 79 L4 70 L12 58 L16 47 L16 35 L9 35 Q6 27 9 19 L16 17 L19 15 L18 12 L14 8 L14 0Z"/>'''
+KAFA='''<path fill="{c}" d="M11 -1 L11 -5 L13 -9 Q16 -14 22 -14 Q28 -14 31 -9 L33 -5 L33 -1 L30 0 L30 2 L31 5 L33 8 L31 9 L31 12 L26 14 L20 15 L18 12 L14 8 L14 0Z"/>'''
+TUFEK='''<path fill="{c}" d="M34 44 L42 42 L40 33 L29 22 L8 -12 L-1 -28 L-4 -26 L4 -10 L23 24 L33 36Z"/><path fill="{c}" d="M-1 -28 L-7 -44 L-4 -26Z"/>'''
+def maske(b): return svg(56,124,b.replace('{c}','{warp}'),'-8 -44 56 124')>=0
 def p5():
     H=252
     a=svg(W,H,'''<rect width="196" height="252" fill="{walnut}"/><path fill="{dgrey}" d="M0 66 Q50 56 98 62 T196 58 V140 H0Z"/>''')
@@ -21,23 +22,13 @@ def p5():
     # sırt
     stamp(a,svg(W,130,'''<path fill="{camel}" d="M0 14 Q40 2 90 10 T196 4 V130 H0Z"/><path fill="{grey}" d="M0 19 Q40 7 90 15 T196 9 V130 H0Z"/>
       <path fill="{dgrey}" d="M0 88 Q60 80 110 86 T196 82 V130 H0Z"/><path fill="none" stroke="{ivory}" stroke-width="1.4" d="M0 87 Q60 79 110 85 T196 81"/>'''),0,122)
-    # eksik ilmekler: iki sıra asker
-    base=asker()
-    def small(k):
-        h,w=base.shape; return svg(int(50*k),int(112*k),ASKER.replace('{c}','{warp}'),'0 -32 50 112')
-    a_=np.full_like(a,-1)
-    sm=small(.62)
-    for i in range(8): stamp(a_,sm,-6+i*25,104+[2,-1,-2,-1,1,0,-2,-3][i])
-    A=a.copy()
-    # arka sıra için ivory kontur
+    # eksik ilmekler: tek sıra, dört asker. Tüfek ile gövde arasında bir ilmeklik dokunmuş çizgi kalır.
     from scipy import ndimage as ndi
-    def cut(A,mk,col):
-        m=mk>=0; r=ndi.binary_dilation(m,np.ones((3,3)))&~m; A[r]=IX[col]; A[m]=0
-    cut(A,a_,'dgrey')
+    A=a.copy(); g=maske(GOVDE); k=maske(KAFA); t=maske(TUFEK)&~ndi.binary_dilation(k,np.ones((3,3))); ara=(ndi.binary_dilation(t,np.ones((3,3)))&~t&g)|(ndi.binary_dilation(k,np.ones((3,3)))&~k&maske(TUFEK))
+    tek=np.full(g.shape,-1); tek[g|t]=0; tek[ara]=IX['ivory']
     f_=np.full_like(a,-1)
-    for i in range(5): stamp(f_,base,-6+i*40,117+[2,0,1,-1,0][i])
-    # ön sırayı arkadakinden ayıran kalın kontur
-    m=f_>=0; r=ndi.binary_dilation(m,np.ones((3,3)),iterations=2)&~m; A[r]=IX['walnut']; r=ndi.binary_dilation(m)&~m; A[r]=IX['ivory']; A[m]=0
+    for i in range(4): stamp(f_,tek,-6+i*48,98+[1,0,2,0][i])
+    m=f_==0; hep=f_>=0; r=ndi.binary_dilation(hep,np.ones((3,3)),iterations=3)&~hep; A[r]=IX['walnut']; r=ndi.binary_dilation(hep,np.ones((3,3)))&~hep; A[r]=IX['ivory']; A[f_>0]=IX['ivory']; A[m]=0
     # siper
     A[196:204]=np.where(A[196:204]==0,0,IX['dgrey'])
     A[218:]=IX['walnut']; A[217]=IX['ivory']; A[249]=IX['ivory']

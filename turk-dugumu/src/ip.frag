@@ -7,7 +7,7 @@ float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fr
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 void main(){
   if(vS.x>uGrow) discard;
-  if(h2(floor(vP.xy)+3.)<uDis) discard;
+  if(h2(vI+3.)<uDis) discard;
   vec3 N=normalize(vN); vec3 V=normalize(uE-vP); vec3 L=normalize(vec3(-.45,.62,.75));
   float a=vS.y+vS.x*uTw; float ply=abs(sin(a*1.5)); // üç kat büküm
   float groove=smoothstep(0.,.55,ply);

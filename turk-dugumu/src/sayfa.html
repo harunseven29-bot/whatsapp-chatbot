@@ -11,6 +11,7 @@
 <canvas id="tezgah" role="img" aria-label="Kaydırdıkça aşağıdan yukarı dokunan uzun bir Türk halısı"></canvas>
 <header>
   <p id="sayac"><b>1</b> ilmek</p>
+  <button id="gec" type="button" hidden>Geç</button>
   <button id="ses" type="button" aria-pressed="false">Sesi aç</button>
 </header>
 <main>
@@ -22,22 +23,22 @@
   <section data-k="elibelinde"><div class="card">
     <h2>Aşağıdan yukarı</h2>
     <p>Halı böyle dokunur. Usta bir günde yedi bin kadar ilmek atar; bunda yüz güne yakın iş var. Sen kaydır, ben dokuyayım.</p>
-    <p>İlk sıradaki motifin adı eli belinde. Anlamı ana.</p>
+    <p>İlk sıradaki motifin adı eli belinde. Ana demek.</p>
   </div></section>
   <section data-k="bozkir"><div class="card">
     <h2>Atın kuyruğu da düğümlü</h2>
-    <p>Bilinen en eski düğümlü halı Altaylar'da, Pazırık'ta, buz tutmuş bir mezardan çıktı. İki bin üç yüz yıldan yaşlı. Kimin dokuduğu hâlâ tartışılıyor. Hangi düğümle dokunduğu belli: bu düğümle.</p>
+    <p>Bilinen en eski düğümlü halı Altaylar'da, Pazırık'ta, buz tutmuş bir mezardan çıktı. Yaklaşık iki bin üç yüz yaşında; üstündeki atların kuyruğu düğümlü. Kimin dokuduğu hâlâ tartışılıyor. Hangi düğümle dokunduğu belli: bu düğümle.</p>
   </div></section>
   <section data-k="orhun"><div class="card">
-    <h2>Üstte mavi gök, altta yağız yer</h2>
+    <h2>Görür gözüm görmez gibi</h2>
     <p>Yıl 732. Bilge Kağan, ölen kardeşi Kül Tigin için taşa yazdırıyor:</p>
-    <blockquote>Üze kök teŋri asra yagız yer kılıntukda ekin ara kişi oglı kılınmış.</blockquote>
-    <p>Kök, yer, ara, kişi, oğul. Bin üç yüz yıl geçti, kelimeleri hâlâ tanıyorsun.</p>
+    <blockquote>Körür közüm körmez teg,<br>bilir biligim bilmez teg boltı.</blockquote>
+    <p>Bin üç yüz yıl önce söylenmiş. Çevirmeme gerek var mı?</p>
   </div></section>
   <section data-k="selcuk"><div class="card">
-    <h2>Adı bizden kalan renk</h2>
-    <p>Beyşehir Gölü'nün kıyısında, Kubadabad Sarayı'nın duvarları böyleydi: sekiz köşeli yıldızlar, aralarında haç biçimli çiniler, ortada çift başlı kartal.</p>
-    <p>Avrupa bu maviye “Türk taşı” dedi. Turkuaz oradan geliyor.</p>
+    <h2>Adını bizden alan renk</h2>
+    <p>1071, Malazgirt. Yüz altmış yıl sonra Beyşehir Gölü'nün kıyısında, Kubadabad Sarayı'nın duvarları böyleydi: sekiz köşeli yıldızlar, ortada çift başlı kartal.</p>
+    <p>Avrupa bu renkteki taşa “Türk taşı” dedi. Turkuaz oradan geliyor.</p>
   </div></section>
   <section data-k="yunus"><div class="card">
     <h2>Yunus evin diliyle söyledi</h2>
@@ -45,29 +46,31 @@
   </div></section>
   <section data-k="iznik"><div class="card">
     <h2>Lale</h2>
-    <p>Bozkırın da Anadolu'nun da yaban çiçeği. İznik'te sırın altına girdi, on altıncı yüzyılda İstanbul'dan Avrupa'ya gitti. Oradaki adı bile bizim tülbentten: tulip.</p>
+    <p>Bozkırın yaban çiçeği. Eski yazıda lale, hilâl ve Allah aynı harflerle yazılır. İznik çinisine, kaftana, mezar taşına hep onun girmesi bundandır, denir.</p>
   </div></section>
   <section data-k="istanbul"><div class="card">
     <h2>Kalfalık eseri</h2>
-    <p>Sinan'ın Süleymaniye için böyle dediği anlatılır. “Ustalık eserim” demek için seksenini geçmeyi, Selimiye'yi bitirmeyi bekledi.</p>
+    <p>Süleymaniye bittiğinde Sinan altmışını çoktan geçmişti. Ona böyle dediği anlatılır. “Ustalık eserim” demek için Selimiye'yi, seksen küsur yaşını bekledi.</p>
   </div></section>
-  <section data-k="canakkale" class="uzun"><div class="card">
+  <section data-k="canakkale"><div class="card">
     <h2>Eksik ilmek</h2>
     <p>Burada ip boyanmadı. Askerlerin yeri de boş; o ilmekler hiç atılmadı.</p>
-    <blockquote>Vurulup tertemiz alnından, uzanmış yatıyor;<br>Bir hilâl uğruna, yâ Rab, ne güneşler batıyor!</blockquote>
+    <blockquote>Vurulup tertemiz alnından, <span>uzanmış yatıyor;</span><br>Bir hilâl uğruna, yâ Rab, <span>ne güneşler batıyor!</span></blockquote>
     <p class="kim">Mehmet Âkif</p>
   </div></section>
   <section data-k="kagni"><div class="card">
-    <h2>Battaniye merminin üstünde</h2>
-    <p>Cephane İnebolu'dan Ankara'ya kağnıyla taşındı. Öküzün önünde çoğu zaman kadınlar yürüdü. Kastamonu, Şerife Bacı'yı hâlâ anlatır: kar bastırınca battaniyeyi mermilerin üstüne örtmüş.</p>
+    <h2>Üstündekini mermiye örttü</h2>
+    <p>Cephane İnebolu'dan Ankara'ya kağnıyla taşındı. Öküzün önünde çoğu zaman kadınlar yürüdü.</p>
+    <p>Kastamonu, Şerife Bacı'yı hâlâ anlatır: Kar bastırınca üstündekini mermilere örtmüş. Kışlanın yakınında donmuş bulmuşlar; çocuğu yaşıyormuş.</p>
   </div></section>
   <section data-k="kocatepe"><div class="card">
     <h2>26 Ağustos 1922, şafak</h2>
-    <p>Kocatepe. Topçu ateşi gün ağarırken başladı. Dört gün sonra Dumlupınar, on dört gün sonra İzmir.</p>
+    <p>Mustafa Kemal Paşa gün doğmadan Kocatepe'deydi. Topçu ateşi gün ağarırken başladı. Dört gün sonra Dumlupınar, on dört gün sonra İzmir.</p>
   </div></section>
   <section data-k="bayrak"><div class="card">
     <h2>Bu kırmızı ilk kez</h2>
-    <p>Halının başından beri bu kırmızıyı hiç kullanmadım. Buraya sakladım.</p>
+    <p>Halının başından beri bu kırmızıyı kullanmadım, Cumhuriyet'e sakladım.</p>
+    <p>Üstünde bayrak olan halı yere serilmez. Bitince bunu da asacağız.</p>
   </div></section>
   <section data-k="vapur"><div class="card">
     <h2>Simidin yarısı martının</h2>
@@ -93,6 +96,7 @@
       <div><dt>berberden çıkana</dt><dd>Sıhhatler olsun</dd></div>
       <div><dt>yeni bir şey alana</dt><dd>Güle güle kullan</dd></div>
       <div><dt>yolcusu olana</dt><dd>Allah kavuştursun</dd></div>
+      <div><dt>vedalaşırken</dt><dd>Hakkını helal et</dd></div>
       <div><dt>beklediği gelene</dt><dd>Gözün aydın</dd></div>
       <div><dt>yakınını kaybedene</dt><dd>Başın sağ olsun</dd></div>
     </dl>
@@ -102,20 +106,22 @@
       <h2>Halının son sırası boş</h2>
       <p>İki soru soracağım, başka da sormayacağım.</p>
       <label for="ad">Adın ne?</label>
-      <input id="ad" name="ad" maxlength="14" autocomplete="given-name" autocapitalize="words" spellcheck="false" required>
+      <input id="ad" name="ad" maxlength="18" autocomplete="given-name" autocapitalize="words" spellcheck="false" required>
       <label for="il">Nerelisin?</label>
       <select id="il" name="il" required><option value="">Memleketini seç</option></select>
       <button type="submit">Son ilmekleri at</button>
     </form>
+    <p id="ipucu" role="status" hidden></p>
     <div id="bitti" hidden>
       <h2 id="bAd"></h2>
       <p id="bIl"></p>
       <p id="bSay"></p>
-      <div class="dug"><button id="geri" type="button">Geri çekil, bütününe bak</button><button id="kaydet" type="button" class="ikinci" hidden>Resmini kaydet</button><button id="tekrar" type="button" class="ikinci">Başka bir isim doku</button></div>
+      <div class="dug"><button id="geri" type="button">Halıyı as, bütününe bak</button><button id="kaydet" type="button" class="ikinci" hidden>Resmini kaydet</button><button id="tekrar" type="button" class="ikinci">Başka bir isim doku</button></div>
     </div>
   </div></section>
 </main>
-<div id="ufuk" hidden><p id="uYazi"></p><div class="dug"><button id="don" type="button">Panoma dön</button><button id="basa" type="button" class="ikinci">Baştan dokut</button></div></div>
+<p id="yil" aria-hidden="true"></p>
+<div id="ufuk" hidden><p id="uYazi"></p><div class="dug"><button id="don" type="button">Adıma dön</button><button id="basa" type="button" class="ikinci">Baştan doku</button></div></div>
 <script>/*VERI*/</script>
 <script>/*SES*/</script>
 <script>/*ANA*/</script>
