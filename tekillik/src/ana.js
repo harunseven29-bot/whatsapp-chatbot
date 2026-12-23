@@ -26,7 +26,7 @@ isci.onmessage = ({ data: m }) => {
   else if (m.k === 'donup') donupCoz && donupCoz(m);
   else if (m.k === 'dizilim') yer = m.yer;
   else if (m.k === 'hazir') hazir = true;
-  else if (m.k === 'hata') { $('#ilk').innerHTML = '<h1>Olmadı</h1><p>Bu tarayıcı zihni çalıştıramadı (WebAssembly kapalı). Sayfayı güncel bir tarayıcıda aç.</p>'; console.error(m.e); }
+  else if (m.k === 'hata') { $('#ilk').innerHTML = '<h1>Olmadı</h1><p>Bu tarayıcı programı çalıştıramadı. Sayfayı güncel bir tarayıcıda aç.</p>'; console.error(m.e); }
 };
 isci.postMessage({ k: 'dogum', wasm: Uint8Array.from(atob(WASM), c => c.charCodeAt(0)), tohum: (Math.random() * 1e9) | 0 });
 
@@ -41,7 +41,7 @@ function sure(s) {
   const y = Math.floor(g / 365); return y + ' yıl ' + g % 365 + ' gün';
 }
 const kabaSure = s => { const a = sure(s).split(' '), k = { sn: 'saniye', dk: 'dakika', sa: 'saat' }; const n = a[1] === 'dk' && +a[0] < 10 && +a[2] ? 4 : 2; return a.slice(0, n).map(x => k[x] || x).join(' '); };
-const kacta = s => kabaSure(s).replace(/saniye$/, 'saniyede').replace(/dakika$/, 'dakikada').replace(/saat$/, 'saatte').replace(/gün$/, 'günde').replace(/yıl$/, 'yılda'); // "3 saatte"
+const luk = s => kabaSure(s).replace(/(saniye|dakika|saat|gün|yıl)$/, k => k + { saniye: 'lik', dakika: 'lık', saat: 'lik', gün: 'lük', yıl: 'lık' }[k]); // "3 saatlik"
 const duyuluyor = () => ses && !ses.sessizMi() && ses.ac.state === 'running';
 
 // ---- sıra
@@ -62,7 +62,7 @@ const senSimdi = () => senSure + (sira && !gizli ? (performance.now() - siraBas)
 const soz = $('#soz'); let sozAn = 0, sozSure = 0, sozKuyruk = [], denen = new Set();
 function soyle(m, { hemen = false, sure = 4200, ad = '' } = {}) {
   if (ad) { if (denen.has(ad)) return; denen.add(ad); }
-  if (hemen) { sozKuyruk = []; yazSoz(m, sure); } else { if (sozKuyruk.length > 1) sozKuyruk.shift(); sozKuyruk.push([m, sure]); }
+  if (hemen) { sozKuyruk = []; yazSoz(m, sure); } else { if (sozKuyruk.length > 1) sozKuyruk.pop(); sozKuyruk.push([m, sure]); }
 }
 let sozNo = 0;
 function yazSoz(m, sure) { const n = ++sozNo; sozAn = performance.now(); sozSure = sure; soz.classList.add('sus'); setTimeout(() => { if (n !== sozNo) return; if (m.pop) { const b = document.createElement('b'); b.textContent = m[0]; soz.replaceChildren(b, m[1]); } else soz.textContent = m; soz.classList.remove('sus'); }, soz.textContent ? 240 : 30); }
@@ -87,7 +87,7 @@ function yeniOyun() {
   golgele(); kaderSil(); isci.postMessage({ k: 'yeni' }); secenekler(); hazirOl(); siraVer(true);
   const g = oyunlar.length;
   if (g === 0) soyle('Bir sütuna dokun. Dört taşını yan yana, üst üste ya da çapraz dizen kazanır.', { hemen: true, sure: 5200 });
-  else if (g === 1) soyle('İki oyun arasında da sıra sende. O yüzden hiç durmadı.', { hemen: true, sure: 5200 });
+  else if (g === 1) soyle('Oyun arasında da sıra sendeydi. Program durmadı.', { hemen: true, sure: 5200 });
   else if (g === 2 && !gecti) soyle('Senin hamlelerinden öğrenmiyor. Yalnız kendi oyunlarından öğreniyor.', { hemen: true, sure: 5200 });
   else soyle(g + 1 + '. oyun. Yine sen başlıyorsun.', { hemen: true, sure: 2600 });
 }
@@ -120,15 +120,15 @@ function kader(kes) {
   const k = kes.map((x, c) => x && boy(c) < 6 ? Math.max(1, Math.round((x - yol.length) / 2)) : 0), en = Math.max(...k);
   k.forEach((n, c) => { const b = sut.children[c]; if (n) { b.dataset.kader = n; b.setAttribute('aria-label', `${c + 1}. sütun, en çok ${n} hamlen kalır`); } });
   if (sonda || yol.soz) return; yol.soz = en;
-  const n = en === 1 ? 'Nereye oynarsan oyna, bir sonraki hamlesinde kazanıyor.' : 'Sayılar, taşını oraya atarsan en çok kaç hamlen kaldığı.';
-  if (denen.has('hukum')) return soyle(en === 1 ? 'Bu da bitti. ' + n : `Bu da bitti. En çok ${en} hamlen kaldı.`, { hemen: true, sure: 7000 });
-  denen.add('hukum'); soyle(['Bu oyun bitti', n], { hemen: true, sure: 9000 }); ses && ses.hukum(); parla = 1.8; // ilk kez: her şey susar, yalnız hüküm konuşur
+  if (en === 1) return soyle('Nereye oynarsan oyna, bir sonraki hamlesinde kazanıyor.', { hemen: true, sure: 7000 });
+  if (denen.has('hukum')) return soyle(`Bu da bitti. En çok ${en} hamlen kaldı.`, { hemen: true, sure: 7000 });
+  denen.add('hukum'); soyle(['Bu oyun bitti', 'Nereye oynarsan oyna kazanıyor. Sayılar, en çok kaç hamlen kaldığını söylüyor.'], { hemen: true, sure: 9000 }); ses && ses.hukum(); parla = 1.8; // ilk kez: her şey susar, yalnız hüküm konuşur
   mesgul = true; sahne.classList.add('hukum'); setTimeout(() => { mesgul = false; }, az ? 10 : 1100); setTimeout(() => sahne.classList.remove('hukum'), 4200);
 }
 function kaderSil() { bekKader = null; for (let c = 0; c < 7; c++) { delete sut.children[c].dataset.kader; sut.children[c].setAttribute('aria-label', (c + 1) + '. sütun'); } }
 function sor(c, surdur) { return new Promise(r => { cevapCoz = r; isci.postMessage({ k: 'oyna', c, surdur }); }); }
 let turBas = 0, turYap = 0; // her hamlenin bedeli: düşündüğün sürede onun oynadığı
-function bedel(sn, n) { $('#bedel').textContent = `${sn.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} sn düşündün, o ${say(n)} hamle oynadı`; sahne.classList.add('bedelli'); clearTimeout(bedel.z); bedel.z = setTimeout(() => sahne.classList.remove('bedelli'), 1500); }
+function bedel(sn, n) { if (n < 1) return; $('#bedel').textContent = `Sana ${sn.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} saniye, ona ${say(n)} hamle`; sahne.classList.add('bedelli'); clearTimeout(bedel.z); bedel.z = setTimeout(() => sahne.classList.remove('bedelli'), 1500); }
 function hazirOl() { mesgul = false; turBas = performance.now(); turYap = N.yapilan; if (bekKader && bekKader.n === yol.length) { const m = bekKader; bekKader = null; kader(m.kes); } }
 
 async function bas(c) {
@@ -144,7 +144,6 @@ async function bas(c) {
   }
   if (m.iki) ikiSn = m.iki;
   if (m.r1 || m.r2) { siraVer(false); return m.r1 ? bitir(m.r1 === 1 ? 0 : -1) : bitir(m.r2 === 1 ? 1 : -1); }
-  if (m.derin >= 3) soyle(`Az önce ${m.derin} hamle ilerisine baktı. Bunu saniyenin yüzde birinden kısa sürede yaptı.`, { ad: 'derin' });
   hazirOl(); siraVer(true);
 }
 let ikiSn = 6; const dedin = ['', 'ilk üç oyunda', '4–10. oyunda', '10. oyundan sonra', 'hiçbir zaman'];
@@ -154,11 +153,11 @@ async function bitir(kim) {
   if (kim >= 0) isaretle(kim);
   if (kim >= 0) ses && ses.dort(kim); if (kim === 1) parla = 1.6;
   const n = say(N.oyun); let m;
-  const bdl = N.tavan ? '' : ` Bedeli: hızı artık ${ikiSn.toLocaleString('tr-TR')} saniyede bir ikiye katlanıyor.`;
-  if (kim === 0) m = gecti ? `Kazandın. ${n} oyun oynamış birine karşı.` : kz === 1 ? (N.oyun < 1 ? 'Kazandın. Daha ilk oyununu bile bitirmemişti.' : `Kazandın. Kendine karşı yalnız ${n} oyun oynamıştı.`) + bdl : `${kz === 2 ? 'Yine kazandın' : `Kazandın, ${kz}. kez`}. Geçmişi ${n} oyun.` + bdl;
+  const bdl = N.tavan || kz > 3 ? '' : ` Bedeli: hızı artık ${{ 3: 'her üç saniyede', 1.5: 'her bir buçuk saniyede' }[ikiSn] || 'bir saniye dolmadan'} ikiye katlanıyor.`;
+  if (kim === 0) m = (kz === 1 ? 'Kazandın. ' : kz === 2 ? 'Yine kazandın. ' : `${kz}. kez kazandın. `) + (N.oyun < 1 ? 'Rakibin kendiyle tek oyun bile bitirememişti.' : kz === 1 ? `Rakibin kendiyle yalnız ${n} oyun oynamıştı.` : `Rakibinin arkasında ${n} oyun vardı.`) + bdl;
   else if (kim < 0) m = 'Berabere. Tahta doldu.';
-  else if (!gecti) { gecti = g; m = `Seni ${g}. oyunda yendi${geceHedef ? '' : ', daha yeni başlıyor'}. Sıra toplam ${kabaSure(senSure)} sendeydi. “${dedin[tahmin][0].toLocaleUpperCase('tr') + dedin[tahmin].slice(1)}” demiştin${tahmin === (g <= 3 ? 1 : g <= 10 ? 2 : 3) ? ', bildin' : ''}.`; }
-  else m = [`Başlayan kusursuz oynarsa hep kazanır; bu 1988’de kanıtlandı. Hep sen başlıyorsun.`, `Yine o kazandı. Kendi kendine ${n} oyun oynadı, senden hiçbir şey öğrenmedi.`, `Yine o kazandı. ${n} oyun.`][Math.min(2, oyunlar.filter(o => o.kim === 1).length - 2)];
+  else if (!gecti) { gecti = g; m = `Seni ${g}. oyunda yendi. Ona toplam ${kabaSure(senSure)} vermiştin. “${dedin[tahmin][0].toLocaleUpperCase('tr') + dedin[tahmin].slice(1)}” demiştin${tahmin === (g <= 3 ? 1 : g <= 10 ? 2 : 3) ? ', bildin' : ''}.`; }
+  else m = oyunlar.filter(o => o.kim === 1).length === 2 ? 'İlk taşı atan kusursuz oynarsa hep kazanır; bu 1988’de kanıtlandı. İlk taşı hep sen atıyorsun.' : `Yine o kazandı. ${n} oyun.`;
   soyle(m, { hemen: true, sure: 7000 }); await bekle(az ? 100 : 900); siraVer(true); // iki oyun arasında da sıra insanda
   secenekler([kim === 1 && gecti === g ? 'Bir daha' : 'Yeni oyun', yeniOyun, !!(gecti && geceHedef)], ...(geceHedef || g >= 9 ? [['Uzaktan bak', uzaktanBak]] : []));
 }
@@ -170,14 +169,14 @@ let geceAn = 0; function geceOl(m) { if (geceHedef) return; geceHedef = 1; geceA
 function olaylar() {
   if (uzakta || !oyunlar.length && !yol) return; const r = N.hiz;
   if (sira) {
-    const d = duyuluyor(); if (N.t > 6.5 && r < 20 && d) soyle('Yuvarlağın içinde iki taraf da o. Duyduğun her tık, oynadığı bir hamle.', { ad: 'tik' });
+    const d = duyuluyor(); if (N.t > 6.5 && r < 20 && d) soyle('Yuvarlağın içinde program kendiyle oynuyor. Duyduğun her tık bir hamlesi.', { ad: 'tik' });
     if (r > 26 && d) soyle('Tıkları artık ayıramıyorsun. Ritim, tek bir notaya dönüştü.', { ad: 'ritim' });
-    if (r > 3600 && ortalama() * r > 5400) soyle(`Sen bir saniye düşünürken o, senin ${kacta(ortalama() * r)} oynayacağın kadar oynuyor.`, { ad: 'saat', sure: 5000 });
-    if (!mesgul && (r >= 16000 || (N.tavan && !geceHedef))) geceOl(r < 16000 ? 'Cihazının sınırına dayandı. Artık hızlanamıyor, oynamayı sürdürüyor.' : d ? 'Artık duymuyorsun. Durmadı.' : 'Sesi, insan kulağının duyabileceği sınırı geçti. Durmadı.');
-    if (N.tavan && r > 16000) soyle(`Sınıra dayandı: saniyede ${say(Math.round(r / 1000) * 1000)} hamle. Cihazın baştan beri bu hızdaydı, onu yavaşlatan bu sayfaydı.`, { ad: 'tavan', sure: 6000 });
-    if (N.tavan && denen.has('tavan') && ortalama() * r > 86400) soyle(`Sen bir saniye düşünürken o, senin ${Math.floor(ortalama() * r / 86400)} günde oynayacağın kadar oynuyor.`, { ad: 'gun', sure: 4600 });
+    if (r > 3600 && ortalama() * r > 5400) soyle(`Sen bir saniye düşünürken senin ${luk(ortalama() * r)} oyununu oynuyor.`, { ad: 'saat', sure: 5000 });
+    if (!mesgul && (r >= 16000 || (N.tavan && !geceHedef))) geceOl(r < 16000 ? 'Cihazının sınırına dayandı. Artık hızlanamıyor. Durmadı.' : d ? 'Artık duymuyorsun. Durmadı.' : 'Sesi açık olsaydı da artık duymazdın. Durmadı.');
+    if (geceHedef && performance.now() - geceAn < 9500) return sozAk(); // gecenin sözü başka sözle örtülmesin
+    if (N.tavan && r > 16000) soyle('Cihazının sınırına dayandı. Baştan beri bu hızda oynayabilirdi; onu bu sayfa tutuyordu.', { ad: 'tavan', sure: 6000 });
   }
-  if (sira && !mesgul && geceHedef && performance.now() - geceAn > 25000 && !$('#secenek').children.length) secenekler(['Uzaktan bak', uzaktanBak, true]); // uzun gece oyununda beklemek zorunda kalma
+  if (sira && !mesgul && geceHedef && !yol.soz && performance.now() - geceAn > 25000 && !$('#secenek').children.length) secenekler(['Uzaktan bak', uzaktanBak, true]); // uzun gece oyununda beklemek zorunda kalma
   sozAk();
 }
 
@@ -231,7 +230,7 @@ function halkaCiz() { let son = 1e9; [...svg.children].forEach((g, i) => g._r = 
 async function geriDon() {
   if (!sonKazanc) return; const { yol: y, resim } = sonKazanc, cev = new Promise(r => { donupCoz = r; isci.postMessage({ k: 'donup', yol: y }); });
   bosalt(); kutu = [[], [], [], [], [], [], []]; yol = []; golgele(); kaderSil(); await bekle(az ? 10 : 420);
-  yazSoz('Yenildiği son oyuna geri döndü.', 1e9); await bekle(az ? 10 : 700); let p; for (let i = 0; i < y.length; i++) { p = tasKoy(y[i], i & 1, i & 1 ? resim[i >> 1] : null); await bekle(az ? 10 : 110); } await p; isaretle(0);
+  yazSoz('Sana yenildiği son oyuna geri döndü.', 1e9); await bekle(az ? 10 : 700); let p; for (let i = 0; i < y.length; i++) { p = tasKoy(y[i], i & 1, i & 1 ? resim[i >> 1] : null); await bekle(az ? 10 : 110); } await p; isaretle(0);
   const m = await Promise.race([cev, bekle(2500)]); await bekle(az ? 600 : 1500); if (!m || m.c < 0) return;
   const ara = Math.min(260, 2300 / (y.length - m.i)); if (duyuluyor()) ses.geriSar(az ? .5 : ara * (y.length - m.i) / 1000 + .7);
   for (let i = y.length - 1; i >= m.i; i--) { const c = y[i], r = kutu[c].length - 1, e = taslar.querySelector(`[data-y="${c},${r}"]`), h = e.offsetHeight; kutu[c].pop(); yol.pop(); e.classList.remove('dort'); e.animate([{ transform: 'none' }, { transform: `translateY(${-(6.2 - r) * h}px)` }], { duration: az ? 1 : 420, easing: 'cubic-bezier(.5,0,.8,.5)', fill: 'forwards' }).onfinish = () => e.remove(); await bekle(az ? 5 : ara); }
@@ -244,21 +243,21 @@ async function uzaktanBak() {
   sahne.style.opacity = 0; sahne.style.pointerEvents = 'none'; Gv = Math.max(1, G); kam.soy = 0; await bekle(az ? 10 : 600);
   if (alan.yedek) return tasOl();
   uzak.hidden = false; uzak.style.opacity = 1; sayB.textContent = '1'; sayS.textContent = 'oyun'; halkaKur(); usoz.textContent = '';
-  const s0 = kam.s; kamKur(s0, (W / 2 - kam.x) / s0, (kam.y - merkezY()) / s0); await ucus(yakinS(), 0, 0, 2.2, (s, u) => { kam.odak = Math.max(0, 1 - u * 2); }); await uyaz('Oynadığı ilk oyun. Hiçbir şey bilmiyordu, taşlar rastgele düştü.', 3000);
+  const s0 = kam.s; kamKur(s0, (W / 2 - kam.x) / s0, (kam.y - merkezY()) / s0); await ucus(yakinS(), 0, 0, 2.2, (s, u) => { kam.odak = Math.max(0, 1 - u * 2); }); await uyaz('Oynadığı ilk oyun. Hiçbir şey bilmiyordu, taşlar rastgele düştü.', 4000);
   svg.style.opacity = 1; usoz.classList.add('sus');
-  const enk = Math.min(W, H) / 2; let son = 0; await ucus(tamS(), 0, 0, 10.5, (s, u) => { kam.odak = Math.min(1, u * 6); halkaCiz(); const n = Math.min(G, Math.PI * (enk / s) ** 2 / 56); if (u < 1) sayB.textContent = say(Math.max(1, n)); else sayB.textContent = say(N.oyun); if (!son && u > .3) { son = 1; uyaz(oyunlar.length ? 'Her halka, senin bir oyununun bittiği an. İçindekileri o ana kadar oynamıştı.' : 'Bunların hepsini sen düşünürken oynadı.'); } });
+  const enk = Math.min(W, H) / 2; let son = 0; await ucus(tamS(), 0, 0, 10.5, (s, u) => { kam.odak = Math.min(1, u * 6); halkaCiz(); const n = Math.min(G, Math.PI * (enk / s) ** 2 / 56); if (u < 1) sayB.textContent = say(Math.max(1, n)); else sayB.textContent = say(N.oyun); if (!son && u > .3) { son = 1; uyaz(oyunlar.length ? 'Her halka, seninle bir oyunun bittiği an. İçinde kalan oyunları o ana kadar oynamıştı.' : 'Bunların hepsini sen düşünürken oynadı.'); } });
   kam.odak = 1; halkaCiz(); await bekle(az ? 600 : 2600);
   if (boylar.ilkN === 1000 && boylar.son / boylar.sonN > boylar.ilk / boylar.ilkN + 2 && G > 3000) { // ortası sönük, kenarı parlak: uzun süren oyunlar
     const y = Math.max(tamS() * 2.2, Math.min(tamS() * 5, .6)), R = Rw(G);
-    uyaz('Her nokta bir oyun. Ortadakiler ilkleri: sönük, çünkü çabucak bitiyorlardı.'); await ucus(y, 0, 0, 2.6, halkaCiz); await bekle(az ? 1200 : 3000);
-    uyaz('Kenardakiler sonuncular: parlak, çünkü uzun sürdü. Artık kendini kolay yenemiyor.'); await ucus(y, R * .55, R * .55, 3.2, halkaCiz); await bekle(az ? 1200 : 3000); usoz.classList.add('sus'); await ucus(tamS(), 0, 0, 2.2, halkaCiz);
+    uyaz('Ortada ilk oyunları var: sönük, çünkü çabucak bitiyordu.'); await ucus(y, 0, 0, 2.6, halkaCiz); await bekle(az ? 1200 : 3000);
+    uyaz('Kenarda son oyunları var: uzun ve parlak. Artık kendini kolay yenemiyor.'); await ucus(y, R * .55, R * .55, 3.2, halkaCiz); await bekle(az ? 1200 : 3000); usoz.classList.add('sus'); await ucus(tamS(), 0, 0, 2.2, halkaCiz);
   }
   if (yer && N.oyun > yer.length) await uyaz(`Yuvarlağa ancak ilk ${say(yer.length)} oyunu sığdı.`, 3600);
   gezin();
 }
 // istediğin noktaya dokun, o oyunu gör
 function gezin() {
-  uyaz('Bir noktaya dokun: orada gerçekten oynadığı bir oyun var.'); usec.replaceChildren(dugme('Biraz daha uzaktan', () => { gezBitir(); tasOl(); }));
+  uyaz('Her nokta bir oyun. Birine dokun, o oyunu gör.'); usec.replaceChildren(dugme('Biraz daha uzaktan', () => { gezBitir(); tasOl(); }));
   let yakin = false; const RY = 7;
   async function dokun(e) {
     if (e.target.closest('button')) return; if (yakin) return geri();
@@ -267,7 +266,7 @@ function gezin() {
     svg.style.opacity = 0; usec.replaceChildren(); usoz.classList.add('sus'); await ucus(yakinS() * .8, cx * 8, cy * RY, 2.4, (s, u) => { kam.odak = 1 - .72 * Math.max(0, u * 2 - 1); });
     const kon = [0, 1, 2, 3, 4, 5, 6].map(c => { const v = (c < 4 ? k[0] >>> 7 * c : k[1] >>> 7 * (c - 4)) & 127, l = []; for (let r = 0; r < 6 && v >> r + 1; r++) l.push(v >> r & 1); return l; }), S = kam.s;
     d4.innerHTML = dortlu(((k[1] >> 21) & 3) === 1 ? 1 : 0, kon).map(([c, r]) => `<circle cx="${kam.x + (c - 3) * S}" cy="${kam.y - (r - 2.5) * S}" r="${.2 * S}"/>`).join('');
-    const kim = (k[1] >> 21) & 3; sayB.textContent = say(i + 1) + '.'; await uyaz(`${k[1] >>> 23} taşta ${kim === 1 ? 'kırmızı kazandı' : kim === 2 ? 'sarı kazandı' : 'berabere bitti'}. İki taraf da kendisiydi.`); usec.replaceChildren(dugme('Geri dön', geri, true));
+    const kim = (k[1] >> 21) & 3; sayB.textContent = say(i + 1) + '.'; await uyaz(`${kim ? `${k[1] >>> 23}. taşta ${kim === 1 ? 'kırmızı' : 'sarı'} kazandı` : 'Tahta doldu, berabere bitti'}. İki taraf da kendisiydi.`); usec.replaceChildren(dugme('Geri dön', geri, true));
   }
   async function geri() { usec.replaceChildren(); usoz.classList.add('sus'); d4.innerHTML = ''; await ucus(tamS(), 0, 0, 1.8, (s, u) => { kam.odak = Math.min(1, .28 + u * 2); halkaCiz(); }); sayB.textContent = say(N.oyun); svg.style.opacity = 1; yakin = false; uyaz('Başka bir noktaya da dokunabilirsin.'); usec.replaceChildren(dugme('Biraz daha uzaktan', () => { gezBitir(); tasOl(); })); }
   uzak.style.pointerEvents = 'auto'; uzak.addEventListener('click', dokun); // iOS, document düzeyindeki tek dinleyiciye dokunuş göndermiyor
@@ -291,7 +290,7 @@ async function tasOl() {
   kutu[3].push(1); yol = [3]; golgele(); kaderSil(); isci.postMessage({ k: 'yeni', ilk: 3 }); const konum = () => { const k = $('#tahta').getBoundingClientRect(), h = k.width / 7; kam.x = k.left + h * 3.5; kam.y = k.top + h * 5.5; kam.yarPx = h * .4; kam.s = kam.yarPx / Rw(Gv); kor += (1 - kor) * .03; }; kam.el = konum; $('#tahta').classList.add('kor');
   uzak.style.opacity = 0; await bekle(700); uzak.hidden = true; sahne.style.pointerEvents = '';
   const iri = async (m, ms) => { buyuk.style.opacity = 0; await bekle(az ? 10 : 700); buyuk.textContent = m; buyuk.classList.toggle('uzun', m.length > 22); buyuk.style.opacity = 1; await bekle(ms); };
-  await iri('Hepsi tek bir taştı', 3600); await iri('İkinci sorum: şimdi ne yapacaksın?', az ? 900 : 4200);
+  await iri('Hepsi tek bir taştı', 3600); await iri('İkinci sorum', 1700); await iri('Şimdi ne yapacaksın?', az ? 900 : 4200);
   saat.style.visibility = ''; sonda = true; await iri('Sıra sende', 0); sonAn = performance.now(); sonYap = N.yapilan; mesgul = false; siraVer(true);
 }
 let acildi = false;
@@ -300,14 +299,17 @@ async function sonBas(c) { // son tahta da gerçek bir oyun: ilk taşı o attı,
   await Promise.all(p); if (m.r1 || m.r2) { const kim = m.r1 ? 0 : 1; if ((m.r1 || m.r2) === 1) { isaretle(kim); ses && ses.dort(kim); } return; } hazirOl();
 }
 async function perde(n) {
-  const b = $('#buyuk'); b.style.opacity = 0; soz.textContent = ''; await bekle(az ? 10 : 1100); b.textContent = 'Sıra sende'; b.style.opacity = 1; await bekle(az ? 200 : 900);
+  const b = $('#buyuk'); b.style.opacity = 0; soz.textContent = ''; await bekle(az ? 10 : 1100); b.textContent = 'Sıra sende'; b.style.opacity = 1; await bekle(az ? 200 : 2400);
   yazSoz(`Sen karar verene kadar ${say(n)} hamle oynadı. Şimdi de oynuyor.`, 1e9); await bekle(az ? 600 : 5200);
-  yazSoz('Kural baştan beri aynı: yalnız sıra sendeyken oynuyor. Artık sıra hep sende.', 1e9); await bekle(az ? 600 : 7000);
-  saat.style.opacity = 0; await bekle(az ? 10 : 700); verilen = true; $('#ssen span').textContent = 'Bu sayfa için verilen'; $('#so span').textContent = 'Kullandığı'; senB.textContent = '8 saat'; oB.textContent = SURE; senB.style.fontStretch = '80%'; oB.style.fontStretch = '110%'; saat.style.opacity = 1;
-  yazSoz('İki soruyu rakibin sormadı. Bu sayfayı yapan yapay zekâ sordu.', 1e9); await bekle(az ? 600 : 5000);
+  yazSoz('Yalnız sıra sendeyken oynuyordu. Artık sıra hep sende.', 1e9); await bekle(az ? 600 : 7000);
+  yazSoz('Bu sayfayı bir yapay zekâ yaptı. İki soruyu da o sordu.', 1e9); await bekle(az ? 600 : 3400);
+  saat.style.opacity = 0; await bekle(az ? 10 : 700); verilen = true; $('#ssen span').textContent = 'Ona verilen'; $('#so span').textContent = 'Kullandığı'; senB.textContent = '8 saat'; oB.textContent = SURE; senB.style.fontStretch = '80%'; oB.style.fontStretch = '110%'; saat.style.opacity = 1; await bekle(az ? 600 : 3200);
   secenekler(['Burada olanlar', () => { ozetle(); if (!$('#sontas').firstChild) $('#sontas').append(portre()); $('#sonsoz').hidden = false; $('#sesd').hidden = true; $('#sonsoz').scrollTop = 0; }]);
 }
 let verilen = false;
-function ozetle() { const y = oyunlar.filter(o => o.kim === 0).length; $('#ozet').textContent = `Sen ${kabaSure(senSure)} düşündün, ${oyunlar.length || 1} oyun oynadın, ${!oyunlar.length ? 'daha ilkini bitirmemiştin' : !y ? 'hiçbirini kazanamadın' : y === oyunlar.length ? (y === 1 ? 'onu kazandın' : 'hepsini kazandın') : y + ' tanesini kazandın'}. O, ${say(N.yapilan)} hamlede ${say(N.oyun)} oyun oynadı. Aynısı sana, durmadan oynasan, ${kabaSure(oSure)} sürerdi.${gecti ? '' : ` Seni yenmesini beklemeden uzaklaştın; “${dedin[tahmin]}” demiştin.`}`; if (!ozetSaat) ozetSaat = setInterval(ozetle, 500); }
+function ozetle() {
+  const y = oyunlar.filter(o => o.kim === 0).length, a = oyunlar.length;
+  $('#ozet').textContent = `Sen ${kabaSure(senSure)} düşündün, ${!a ? 'ilk oyununu bitirmedin' : `${a} oyun oynadın, ${!y ? (a === 1 ? 'kazanamadın' : 'hiçbirini kazanamadın') : y === a ? (a === 1 ? 'kazandın' : 'hepsini kazandın') : y + ' kez kazandın'}`}. Program ${say(N.yapilan)} hamlede ${say(N.oyun)} oyun oynadı. Bunları sen durmadan oynasan ${kabaSure(oSure)} sürerdi.${gecti ? '' : ` Seni yenmesini beklemeden uzaklaştın; “${dedin[tahmin]}” demiştin.`}`;
+  if (!ozetSaat) ozetSaat = setInterval(ozetle, 500); }
 let ozetSaat = 0;
 $('#bastan').onclick = () => location.reload(); $('#kapat').onclick = () => { $('#sonsoz').hidden = true; $('#sesd').hidden = false; };
