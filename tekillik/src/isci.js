@@ -1,6 +1,6 @@
 // İşçi: zihnin yaşadığı yer. Yalnız "sıra insanda" iken kendi kendine oynar.
 // Hız kuralı: düşünme süresi t için saniyede 2^(t/IKIYE) hamle; cihaz yetişemeyince durur, orada kalır.
-const IKIYE = 5, DILIM = 11, PAY = 1 / 30;
+const IKIYE = 5, DILIM = 11, PAY = 1 / 300;
 let z, kayit, sira = false, t = 0, hedef = 0, yapilan = 0, oyun = 0, son = 0, tavan = 0, olcu = 0;
 let olcuAn = 0, olcuYap = 0, geride = 0, sonPosta = 0, birik = [], dolum = 0;
 const kapi = new MessageChannel();
