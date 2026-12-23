@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sıra sende</title>
-<meta name="claude:search" content="Dörtlü (Connect Four) oynadığın bir sayfa. Rakibin sayfa açıldığında hiçbir şey bilmeyen bir zihin: yalnız sıra sendeyken kendi kendine oynayarak öğreniyor, giderek daha çabuk hızlanıyor. Hızını duyuyorsun, oynadığı bütün oyunları tek bir yuvarlağın içinde görüyorsun. Sarı gündüzden tutulmaya geçen, sesli, etkileşimli bir tekillik deneyimi.">
+<meta name="claude:search" content="Dörtlü (Connect Four) oynadığın bir sayfa. Rakibin, sayfa açıldığında daha hiç oynamamış bir program: yalnız sıra sendeyken kendi kendine oynayarak öğreniyor, giderek daha çabuk hızlanıyor. Hızını duyuyorsun, oynadığı bütün oyunları tek bir yuvarlağın içinde görüyorsun. Sarı gündüzden tutulmaya geçen, sesli, etkileşimli bir tekillik deneyimi.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 /*YAZI*/
@@ -19,11 +19,11 @@
 
   <section id="ilk">
     <h1>Sıra sende</h1>
-    <p>Şu yuvarlağın içinde, dörtlünün (Connect 4) kurallarından başka hiçbir şey bilmeyen bir program var. Yalnız sıra sendeyken, kendi kendine oynayarak öğreniyor. Hızı her altı saniyede ikiye katlanıyor.</p>
+    <p>Şu yuvarlağın içinde, dörtlünün (Connect 4) kurallarını bilen ama daha hiç oynamamış bir program var. Yalnız sıra sendeyken, kendi kendine oynayarak öğreniyor. Hızı her altı saniyede ikiye katlanıyor.</p>
     <p class="soru">Sana iki sorum var. Birincisi: bu program seni ne zaman yener?</p>
     <div id="tahminler">
       <button type="button" id="t1">İlk üç oyunda</button>
-      <button type="button" id="t2">4–10. oyunda</button>
+      <button type="button" id="t2">4&#8288;–&#8288;10. oyunda</button>
       <button type="button" id="t3">10. oyundan sonra</button>
       <button type="button" id="t4">Hiçbir zaman</button>
     </div>
@@ -34,7 +34,7 @@
   <p id="bedel"></p>
   <div id="saat">
     <div id="ssen"><span>Sen düşündün</span><b>0 sn</b></div>
-    <div id="so"><span>Onun oynadığını sen oynasan</span><b>0 sn</b></div>
+    <div id="so"><span>Ona yetişmen</span><b>0 sn</b></div>
   </div>
   <div id="tahta" role="group" aria-label="Dörtlü tahtası, yedi sütun, altı satır">
     <div id="taslar"></div><div id="levha"></div><div id="sutunlar"></div>
@@ -59,9 +59,9 @@
     <p>Birkaç hamle ileriye bakmayı kendisi öğrenmedi; bu beceri hazır verilmişti, hızlandıkça daha ileriyi gördü. “Bu oyun bitti” sözü tahmin değildi: verebileceğin bütün cevaplar tek tek hesaplanmıştı.</p>
     <p>Hızlanma kuralını sayfa koydu: hız önce her altı saniyede ikiye katlandı, ilk üç galibiyetin her biri bu süreyi yarıya indiriyordu. En yüksek hızı cihazın belirledi.</p>
     <p>Duyduğun ses, hızının kendisiydi: her hamleye bir tık. Saniyede yirmi otuz tıktan sonra kulak onları kesintisiz bir ses olarak duyuyor, on altı bin dolayında çoğu yetişkin artık hiç duymuyor. Program orada yavaşlamadı.</p>
-    <p>Yuvarlağın içindeki her nokta, gerçekten oynanmış bir oyun. Tahtaya attığı her taş da o anki yuvarlağın küçük bir kopyasıydı.</p>
-    <p id="ustu">Bu sayfanın fikri de programı da sesi de bir yapay zekânın işi. Sekiz saat verilmişti, /*SUREUZUN*/ sürdü.</p>
-    <p>Sen bunu okurken de oynuyor. Sayfayı kapattığında öğrendiği her şey silinir.</p>
+    <p>Yuvarlağın içindeki her nokta, gerçekten oynanmış bir oyun; parlak olanlar uzun sürenler. Tahtaya attığı her taş da o anki yuvarlağın küçük bir kopyasıydı.</p>
+    <p>Sen bunu okurken de oynuyor.</p>
+    <p id="ustu">Bu sayfayı bir yapay zekâ yaptı. İki soruyu da o sordu. Ona sekiz saat verilmişti, /*SUREUZUN*/ kullandı.</p>
     <div class="sec"><button type="button" id="bastan">Baştan başla</button><button type="button" id="kapat" class="ince">Tahtaya dön</button></div>
   </div>
 </section>

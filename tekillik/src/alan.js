@@ -30,6 +30,7 @@ void main(){
   const CIZ = [`void main(){ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2)); gl_Position=vec4(p*2.-1.,0.,1.); }`, `
 uniform usampler2D uK; uniform sampler2D uR; uniform vec2 uM; uniform float uS,uYar,uGece,uZ,uSoy,uParla,uKor,uOdak; uniform vec2 uOh; out vec4 o;
 ${RENK}
+vec3 isit(float r){ float t=clamp((r-.17)/.24,0.,1.); vec3 a=vec3(.13,.045,.10),b=vec3(.50,.085,.09),c=vec3(.93,.36,.10),e=vec3(1.,.80,.42); return t<.4?mix(a,b,t/.4):t<.78?mix(b,c,(t-.4)/.38):mix(c,e,(t-.78)/.22); } // çok oyun tek piksele düşünce kahverengiye değil, ortalama uzunluğa göre kora döner
 float gur(float x){ return fract(sin(x*127.1)*43758.5453); }
 float dal(float x,float n){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(gur(mod(i,n)),gur(mod(i+1.,n)),f); }
 void main(){
@@ -39,8 +40,8 @@ void main(){
   if(ic>0.){
     vec2 g=vec2(p.x/8.,p.y/7.)+.5; ivec2 h=ivec2(floor(g))+1024; vec2 f=fract(g);
     if(all(greaterThanEqual(h,ivec2(0)))&&all(lessThan(h,ivec2(${BOY})))){
-      float yakin=smoothstep(1.1,2.6,uS);
-      vec3 uzak=MUR; if(yakin<1.){ float lod=log2(max(1.,1./(uS*7.5))); vec4 m=textureLod(uR,(vec2(h)+f)/${BOY}.,max(0.,lod-.45)); uzak=m.rgb+(1.-m.a)*MUR; }
+      float yakin=smoothstep(1.1,2.6,uS), kendi=smoothstep(.5,1.1,uS); // kendi: oyun birkaç pikselden büyükse kazananın kendi rengi, küçükse kor
+      vec3 uzak=MUR; if(yakin<1.){ float lod=log2(max(1.,1./(uS*7.5))); vec4 m=textureLod(uR,(vec2(h)+f)/${BOY}.,max(0.,lod-.45)); uzak=m.rgb+(1.-m.a)*MUR; uzak=mix(isit(uzak.r),uzak,kendi); }
       vec3 yk=MUR;
       if(yakin>0.){ uvec2 k=texelFetch(uK,h,0).xy; vec2 q=f*vec2(8.,7.)-.5; ivec2 n=ivec2(floor(q));
         if(k.x!=0u&&n.x>=0&&n.x<7&&n.y>=0&&n.y<6){ uint v=n.x<4?(k.x>>uint(7*n.x))&127u:(k.y>>uint(7*(n.x-4)))&127u; uint w=(k.y>>21)&3u;
@@ -49,7 +50,7 @@ void main(){
         if(h!=ivec2(uOh)) yk=mix(MUR,yk,uOdak); }
       float dsk=smoothstep(.22,.5,uS)*(1.-yakin); // uzaklaşınca her oyun, kazananın renginde tek bir taş
       if(dsk>0.){ uvec2 k=texelFetch(uK,h,0).xy; float a=.75/uS, r=length((f-.5)*vec2(8.,7.));
-        vec3 dc=k.x==0u?MUR*.6:mix(MUR*.6,kaz(k.y),1.-smoothstep(2.95-a,2.95+a,r)); uzak=mix(uzak,dc,smoothstep(.22,.5,uS)); }
+        vec3 dc=k.x==0u?MUR*.6:mix(MUR*.6,mix(isit(texelFetch(uR,h,0).r),kaz(k.y),kendi),1.-smoothstep(2.95-a,2.95+a,r)); uzak=mix(uzak,dc,smoothstep(.22,.5,uS)); }
       c=mix(uzak,yk,yakin);
     }
     c*=1.-.75*uKor;
