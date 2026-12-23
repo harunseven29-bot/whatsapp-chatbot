@@ -11,16 +11,21 @@ permissions:
   id-token: write
 concurrency:
   group: pages
+# İki ayrı iş: yayın düşerse yalnız o yeniden çalışır, paket ikilenmez.
 jobs:
-  site:
+  paket:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/upload-pages-artifact@v5
         with:
           path: turk-dugumu/dist
+  site:
+    needs: paket
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
       - id: pages
         uses: actions/deploy-pages@v5
