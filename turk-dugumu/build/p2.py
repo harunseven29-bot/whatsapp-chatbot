@@ -1,0 +1,55 @@
+from motifs import *; from runes import *
+W=196
+C=dict(ü=0x10C07,z=0x10C14,A=0x10C00,k2=0x10C1A,t2=0x10C45,ng=0x10C2D,r2=0x10C3C,i=0x10C03,s1=0x10C3D,r1=0x10C3A,y1=0x10C16,g1=0x10C0D,y2=0x10C18,q=0x10C34,l1=0x10C1E,nt=0x10C26,uq=0x10C38,d1=0x10C11,n2=0x10C24,o=0x10C06,n1=0x10C23,m=0x10C22,s2=0x10C3E,ch=0x10C32,p=0x10C2F,b1=0x10C09)
+TXT="ü z A : k2 ü k2 : t2 ng r2 i : s1 r1 A : y1 g1 z : y2 r2 : q i l1 nt uq d1 A : k2 n2 : r1 A : k2 i s2 i : o g1 l1 i : q i l1 n1 m s2 : k2 i s2 i : o g1 l1 nt A : ü z A : A ch m : A p m : b1 o m n1 : q g1 n1 : s2 t2 m i : q g1 n1 : o l1 r1 m s1".split()
+WOLF='''<path fill="{F}" d="M20 33 L30 34 L28 44 L31 58 L25 58 L22 46Z M52 34 L60 34 L59 46 L62 58 L56 58 L53 46Z"/>
+<path fill="{B}" d="M70 -6 L74 2 L80 6 L92 11 L93 15 L86 18 L79 17 L76 22 L74 32 L67 38 L67 58 L60 58 L60 40 Q46 40 34 36 L26 40 L22 47 L20 58 L13 58 L14 46 L10 36 L4 42 Q-4 50 -10 48 L-14 52 Q-14 36 0 28 Q8 18 24 17 Q42 19 52 14 L60 5 L66 1Z"/>
+<path fill="{L}" d="M74 11 L86 15 L80 17 L76 19 L70 31 L64 36 L60 37 L62 26 L68 16Z"/><path fill="{walnut}" d="M90 10 L94 11 L93 14 L90 13Z"/><rect x="75" y="6" width="3" height="2" fill="{weld}"/>
+<path stroke="{L}" stroke-width="1.2" fill="none" d="M30 21 l6 3 M38 21 l6 2 M24 26 l6 2 M46 19 l5 2"/>'''
+def wolf(): return outline(pad(svg(114,72,'<g transform="translate(17 10)">'+WOLF.replace('{F}','{indigo}').replace('{B}','{grey}').replace('{L}','{ivory}')+'</g>'),1),'navy')
+def p2():
+    H=258
+    a=svg(W,H,'''<rect width="196" height="258" fill="{sky}"/>
+    <path fill="{brown}" d="M0 154 Q40 146 98 150 T196 152 V258 H0Z"/>
+    <path fill="{walnut}" d="M0 172 Q50 162 100 168 T196 168 V258 H0Z"/>
+    <path fill="{camel}" d="M0 153 Q40 145 98 149 T196 151 V154 Q140 154 98 152 T0 156Z"/>''')
+    # bulutlar
+    cl=svg(56,20,'''<path fill="{ivory}" d="M0 14 h10 q0 -8 8 -8 q2 -6 9 -6 q8 0 9 7 q9 -2 10 7 h10 v4 h-56z"/><path fill="none" stroke="{indigo}" stroke-width="1.4" d="M14 15 q0 -6 5 -6 q4 0 4 4 M27 15 q-2 -9 4 -9 q5 0 4 5 M40 15 q0 -4 4 -4"/>''')
+    for x,y,f in [(4,20,1),(134,30,-1),(20,54,-1),(146,66,1),(-22,84,1)]: stamp(a,outline(pad(cl[:,::f]),'indigo'),x,y)
+    # gün ile ay
+    stamp(a,outline(pad(svg(26,26,'<circle cx="13" cy="13" r="13" fill="{weld}"/><circle cx="13" cy="13" r="8" fill="{orange}"/><circle cx="13" cy="13" r="4" fill="{ivory}"/>')),'navy'),154,2)
+    # yazıt
+    st=svg(82,196,'''<path fill="{grey}" d="M8 22 Q8 2 41 0 Q74 2 74 22 L76 168 L6 168Z"/><path fill="{ivory}" d="M11 23 Q11 5 41 3 Q71 5 71 23 L73 166 L9 166Z"/>
+    <path fill="{camel}" d="M66 14 Q71 17 71 23 L73 166 L69 166 L67 24Z"/>
+    <path fill="none" stroke="{indigo}" stroke-width="2" d="M14 32 H68"/>
+    <g fill="{dgreen}"><path d="M4 166 h74 l4 12 q-6 14 -41 14 t-41 -14z"/></g><path fill="{green}" d="M6 168 h70 l3 9 q-5 11 -38 11 t-38 -11z"/>
+    <path fill="none" stroke="{dgreen}" stroke-width="1.6" d="M20 168 l6 9 l-6 10 M41 168 v20 M62 168 l-6 9 l6 10 M26 177 h30"/>''')
+    st=outline(pad(st),'walnut')
+    # kağan damgası: dağ keçisi
+    d=svg(34,22,'<path fill="none" stroke="{madder}" stroke-width="2.2" d="M4 21 L6 12 H25 L27 21 M25 12 L29 6 L33 8 M29 6 Q20 -1 9 5 M6 12 L3 9"/>'); stamp(st,d,26,9)
+    # sütunlar: yukarıdan aşağı, sağdan sola, harfler yan yatık
+    cps=[C.get(t,t) for t in TXT]
+    cols=[[]]; L=0; size=8
+    for cp in cps:
+        w=rune_svg([cp],size,'navy')[1]+1.6
+        if L+w>126: cols.append([]); L=0
+        cols[-1].append((cp,L,w)); L+=w
+    for ci,col in enumerate(cols):
+        for cp,L,w in col:
+            s,ww=rune_svg([cp],size,'navy'); g=svg(max(1,int(ww+1.99)),size+1,f'<g transform="translate(.3 {size+.3})">{s}</g>')
+            stamp(st,np.rot90(g,1),64-ci*11,37+int(round(L)))
+    print('rün sütunu',len(cols),max(c[-1][1] for c in cols))
+    stamp(a,st,56,12)
+    # bozkurt + insan
+    wf=wolf(); stamp(a,wf,-39,96)
+    man=svg(46,104,'''<path fill="{walnut}" d="M13 84 h9 v10 h-12z M25 84 h9 l3 10 h-12z"/><path fill="{madder}" d="M12 28 L34 28 L38 84 L8 84Z"/><path fill="{weld}" d="M8 78 h30 v4 h-30z M10 54 h27 v4 h-27z"/><path fill="{ivory}" d="M21 28 h4 v26 h-4z M21 58 h4 v20 h-4z"/>
+    <path fill="{madder}" d="M13 28 L4 16 L-1 4 L4 2 L11 14 L20 28Z M32 28 L38 44 L36 56 L31 56 L32 44Z"/><path fill="{rose}" d="M-1 -4 h5 v7 h-5z M31 56 h5 v5 h-5z M17 12 h12 v14 h-12z"/>
+    <path fill="{walnut}" d="M25 10 h6 v26 h-4 v-14z M17 21 h5 v2 h-5z M19 15 h2 v2 h-2z"/><path fill="{turq}" d="M14 12 L16 2 L23 -5 L30 2 L32 12Z"/><path fill="{ivory}" d="M13 10 h20 v4 h-20z"/>''','-3 -8 46 104')
+    stamp(a,outline(pad(man),'navy'),146,72)
+    # TÜRK
+    a[206:]=IX['madder']; stamp(a,strip(196,5,'navy','ivory'),0,206); a[205]=IX['ivory'];a[211]=IX['ivory']
+    s,w=rune_svg(TURK,32,'ivory',.34); g=svg(int(w)+3,36,f'<g transform="translate(1 33)">{s}</g>'); g=outline(pad(g),'navy',True); stamp(a,g,(196-g.shape[1])//2,217)
+    free=a==IX['madder']; free[:215]=False; free[255:]=False; free[:,34:162]=False
+    scatter(a,free,[goz('ivory','weld','navy'),STAR.copy()*0+recolor(STAR,{'madder':'weld'}),dot('weld')],gap=3,seed=4)
+    return a
+if __name__=='__main__': show(p2(),'onizleme/p2.png',4)

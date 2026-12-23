@@ -1,0 +1,59 @@
+from motifs import *; from runes import *
+W=196
+OKUZ='''<path fill="{F}" d="M12 34 L18 34 L17 52 L12 52Z M46 34 L52 34 L52 52 L47 52Z"/><path fill="{B}" d="M4 14 Q12 9 30 11 Q42 7 50 9 L58 6 L64 5 L70 10 L78 20 L78 26 L72 28 L66 25 L62 32 L56 36 L57 52 L51 52 L50 37 Q36 40 20 37 L12 40 L10 52 L4 52 L6 38 L2 28Z"/>
+<path fill="{B}" d="M4 15 L-1 22 L-2 38 L1 38 L2 24 L6 20Z"/><path fill="{ivory}" d="M62 6 Q58 -2 64 -8 L66 -7 Q63 -1 67 5Z"/><rect x="68" y="12" width="2.4" height="2.4" fill="{walnut}"/><path fill="{L}" d="M74 19 h5 v7 h-5z"/><path fill="{B}" d="M57 9 l-5 5 l6 1z"/>'''
+def kagni():
+    H=112
+    a=svg(W,H,'''<rect width="196" height="112" fill="{navy}"/><path fill="{indigo}" d="M0 34 Q60 26 120 32 T196 28 V80 H0Z"/><path fill="{rose}" d="M0 58 Q60 50 120 56 T196 50 V80 H0Z"/><path fill="{orange}" d="M0 68 Q60 60 120 66 T196 60 V84 H0Z"/>
+    <path fill="{sky}" d="M0 62 L24 44 L44 60 L70 40 L96 62 L130 46 L160 64 L196 48 V90 H0Z"/><path fill="{white}" d="M24 44 l9 7 l-4 2 l-5 -3 l-6 4 l-3 -2z M70 40 l10 8 l-5 2 l-5 -3 l-6 4 l-4 -2z M130 46 l10 6 l-6 3 l-5 -3 l-6 3 l-3 -2z"/>
+    <path fill="{white}" d="M0 78 Q40 70 98 76 T196 72 V112 H0Z"/><path fill="{sky}" d="M0 100 Q60 94 120 98 T196 95 V97 Q150 98 110 101 T0 104Z"/>''')
+    rng=np.random.default_rng(5)
+    for _ in range(70):
+        x,y=rng.integers(0,195),rng.integers(3,72); a[y:y+rng.integers(1,3),x]=IX['white']
+    ox=lambda F,B,L:OKUZ.replace('{F}','{%s}'%F).replace('{B}','{%s}'%B).replace('{L}','{%s}'%L)
+    back=outline(pad(svg(90,68,'<g transform="translate(4 12)">'+ox('dgrey','brown','rose')+'</g>')),'walnut'); stamp(a,back,64,32)
+    front=outline(pad(svg(90,68,'<g transform="translate(4 12)">'+ox('camel','ivory','rose')+'</g>')),'walnut'); stamp(a,front,54,38)
+    # kağnı
+    k=svg(92,70,'''<path fill="{brown}" d="M2 40 H92 V44 H2Z M8 20 h3 v20 h-3z M58 20 h3 v20 h-3z M33 18 h3 v22 h-3z"/>
+    <path fill="{grey}" d="M12 34 h40 l6 3 l-6 3 h-40z M14 27 h40 l6 3 l-6 3 h-40z"/><path fill="{weld}" d="M48 34 h2 v6 h-2z M50 27 h2 v6 h-2z"/>
+    <path fill="{madder}" d="M8 26 Q20 14 36 18 Q50 14 58 26 L56 31 Q46 24 40 30 Q28 24 22 31 L10 33Z"/><path stroke="{weld}" stroke-width="1.6" fill="none" d="M10 28 Q22 18 36 22 T56 28"/>
+    <circle cx="33" cy="50" r="17" fill="{walnut}"/><circle cx="33" cy="50" r="14.5" fill="{brown}"/><path fill="{walnut}" d="M18 49 h30 v2.4 h-30z M24 40 h2 v20 h-2z M40 40 h2 v20 h-2z"/><circle cx="33" cy="50" r="3" fill="{weld}"/>''')
+    stamp(a,outline(pad(k),'walnut'),-17,36)
+    # kadın, sırtında bebek
+    w=svg(44,78,'''<path fill="{walnut}" d="M14 66 h7 l4 6 h-11z M26 64 h7 l4 6 h-10z"/><path fill="{indigo}" d="M14 26 L28 24 L36 66 H10Z"/><path fill="{madder}" d="M16 40 L32 38 L36 62 L16 64Z"/><path fill="{weld}" d="M16 58 l20 -2 v3 l-20 2z"/>
+    <path fill="{indigo}" d="M26 26 L38 38 L43 36 L44 39 L37 43 L25 34Z"/><path fill="{ivory}" d="M14 8 Q16 0 24 1 Q32 2 31 12 L28 24 L12 28 L8 22Z"/><path fill="{rose}" d="M25 6 h7 v10 h-6z"/><rect x="29" y="9" width="2" height="2" fill="{walnut}"/>
+    <path fill="{weld}" d="M4 24 Q2 14 10 18 L16 26 L16 44 Q4 44 4 24Z"/><circle cx="8" cy="20" r="4.4" fill="{rose}"/><path fill="{madder}" d="M3 20 Q4 13 10 15 L12 18 L6 18Z"/>''')
+    stamp(a,outline(pad(w),'walnut'),141,28)
+    return a
+def kocatepe():
+    H=146
+    a=svg(W,H,'''<rect width="196" height="140" fill="{maroon}"/><path fill="{madder}" d="M0 22 Q50 14 98 20 T196 16 V140 H0Z"/><path fill="{orange}" d="M0 44 Q50 34 98 40 T196 36 V140 H0Z"/><path fill="{weld}" d="M0 68 Q50 58 98 64 T196 58 V140 H0Z"/><path fill="{ivory}" d="M0 90 Q50 82 98 86 T196 80 V140 H0Z"/>''')
+    sun=svg(80,80,'<g transform="translate(40 40)">'+''.join(f'<path transform="rotate({k*15})" d="M-1.6 -26 L0 -38 L1.6 -26Z" fill="{{ivory}}"/>' for k in range(24))+'<circle r="23" fill="{ivory}"/><circle r="20" fill="{weld}"/><circle r="17" fill="{ivory}"/></g>'); stamp(a,sun,8,62)
+    hill=svg(W,60,'''<path fill="{walnut}" d="M0 48 L14 42 L22 43 L34 36 L46 35 L56 28 L66 27 L74 20 L84 19 L92 12 L104 10 L112 13 L122 12 L132 18 L146 20 L158 27 L172 29 L184 36 L196 38 V60 H0Z"/>
+    <path fill="{maroon}" d="M30 60 L46 44 L60 40 L74 30 L90 24 L82 36 L68 46 L58 60Z M112 24 L134 30 L150 40 L170 60 H140 L128 44Z"/>'''); stamp(a,hill,0,90)
+    m=svg(66,100,'''<g transform="scale(.94)"><g fill="{walnut}"><g transform="translate(31 21) scale(.8) translate(-31 -21)"><path d="M22 -1 Q20 -7 21 -9 L40 -12 Q43 -11 41.500 0 Q40 3 38 4 L22 3Z"/>
+    <path d="M23 3 L39 2 L40 10 L38 16 L39 21 L29 24 L28 19 L23 19 L22 16.6 L23 15 L21.6 13.6 L22.6 12 L18.600 10.6 L22.4 5.500Z"/></g>
+    <path d="M29 20 L39 18 L48 22 Q55 28 56 40 L58 54 L62 72 L63 80 L50 82 L36 80 L22 79 L23 66 L24 54 L23 44 L22 34 L25 26Z"/>
+    <path d="M26 77 L37 78 L33 86 L24 91 L22 94 L23 97 L9 97 L9 94 L16 91 L21 85Z M46 79 L58 78 L57 90 L60 97 L61 100 L48 100 L50 95 L47 87Z"/>
+    <path d="M27 27 L17 37 L11 47 L12 51 L16 52 L20 49 L27 41Z"/><path d="M11 49 L13 34 L16 23 L18 17 L22 15 L25 18 L22 24 L19 38 L17 50Z"/></g>
+    <path fill="none" stroke="{orange}" stroke-width="1.3" d="M23 30 L24 43 L18 50.5 M26 55 L55 53.4 M20.4 24 L17.6 37 M29 24.4 L38 22"/><path fill="none" stroke="{orange}" stroke-width="1.1" d="M40 58 L42 78 M24 7.200 L38 6.400"/></g>''','-2 -14 66 100')
+    stamp(a,m,76,6)
+    return a
+def bayrak():
+    H=172; a=np.full((H,W),IX['flag'])
+    # resmî oranlar: G=131 birim yükseklik; hilâl dış çap .5G, iç .4G, yıldız çapı .25G
+    G=131; cy=G/2; cx=G*.5
+    import math
+    r=G*.125; sx=cx+G*.0625+G*.2-0; 
+    # iç daire merkezi dış merkezden .0625G sağda; yıldız ucu iç dairenin sol kenarından G/3 ötede
+    ic=cx+.0625*G; star_l=ic-.2*G+G/3; scx=star_l+r
+    pts=[]
+    for k in range(10):
+        rr=r if k%2==0 else r*.381966; an=math.pi+k*math.pi/5; pts.append(f'{scx+rr*math.cos(an)} {cy+rr*math.sin(an)}')
+    f=svg(W,G,f'<rect width="{W}" height="{G}" fill="{{flag}}"/><circle cx="{cx}" cy="{cy}" r="{G*.25}" fill="{{white}}"/><circle cx="{ic}" cy="{cy}" r="{G*.2}" fill="{{flag}}"/><path fill="{{white}}" d="M{" L".join(pts)}Z"/>')
+    a[:G]=f
+    a[G:]=IX['navy']; a[G]=IX['white']; a[H-1]=IX['ivory']
+    s,w=latin('29 EKİM 1923',18,'ivory',700,.1); g=svg(int(w)+3,26,f'<g transform="translate(1 24)">{s}</g>'); print('tarih eni',w); stamp(a,g,(W-g.shape[1])//2,G+7)
+    return a
+if __name__=='__main__':
+    a=np.concatenate([bayrak(),kocatepe(),kagni()]); show(a,'onizleme/p6.png',4)

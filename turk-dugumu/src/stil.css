@@ -1,0 +1,60 @@
+@font-face{font-family:Grenze;font-weight:400;src:url(data:font/woff2;base64,{{G400}}) format("woff2")}
+@font-face{font-family:Grenze;font-weight:400;font-style:italic;src:url(data:font/woff2;base64,{{G400I}}) format("woff2")}
+@font-face{font-family:Grenze;font-weight:700;src:url(data:font/woff2;base64,{{G700}}) format("woff2")}
+@font-face{font-family:OrhunYazi;src:url(data:font/woff2;base64,{{ORHUN}}) format("woff2")}
+:root{color-scheme:dark;--bg:#4a1216;--ink:#f3e9d4;--yun:#e8dcc0}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.42 Grenze,"Iowan Old Style",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+header{position:fixed;z-index:3;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+header>*{pointer-events:auto}
+#sayac{margin:0;font-size:17px;font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #0009,0 0 2px #000a}
+#sayac b{font-weight:700}
+button{font:700 19px/1.1 Grenze,Georgia,serif;color:#2a1512;background:var(--yun);border:0;border-radius:3px;min-height:48px;padding:12px 20px 13px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#fff6e2}
+button.ikinci,#ses{background:#1a1010b8;color:var(--ink);box-shadow:inset 0 0 0 1.5px #e8dcc080}
+button.ikinci:hover,#ses:hover{background:#1a1010e8}
+#ses{font-size:16px;min-height:44px;padding:9px 14px}
+:focus-visible{outline:3px solid #f0c04a;outline-offset:3px}
+main{position:relative;z-index:2}
+section{height:150vh;height:150svh;pointer-events:none}
+section.uzun{height:190svh}
+#giris{height:235svh}
+#son{height:auto;min-height:150svh;padding-bottom:0}
+.card{position:sticky;top:57svh;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px));max-width:38rem;margin:0 auto}
+.card>*,#ufuk>*{pointer-events:auto}
+h1,h2{font-weight:700;line-height:1.02;margin:0 0 .32em;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(46px,13vw,84px)}
+h2{font-size:clamp(33px,8.6vw,54px)}
+p{margin:0 0 .65em;max-width:33em;text-wrap:pretty}
+blockquote{margin:.1em 0 .6em;font-style:italic;font-size:1.14em;line-height:1.32}
+.kim{margin-top:-.4em}
+.card>:last-child{margin-bottom:0}
+dl{margin:0;display:grid;gap:3px}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:baseline}
+dt{opacity:.82}dd{margin:0;font-weight:700;font-size:1.12em}
+label{display:block;font-weight:700;margin:.5em 0 .2em}
+input,select{width:100%;font:400 20px/1.2 Grenze,Georgia,serif;color:#241312;background:#f0e6cf;border:0;border-radius:3px;min-height:48px;padding:10px 12px;appearance:none}
+select{background-image:linear-gradient(45deg,#0000 50%,#241312 0),linear-gradient(-45deg,#0000 50%,#241312 0);background-size:7px 7px;background-position:calc(100% - 21px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:40px}
+form button{margin-top:16px;width:100%}
+.dug{display:flex;flex-wrap:wrap;gap:10px}
+.dug button{flex:1 1 auto}
+#ufuk{position:fixed;z-index:4;inset:auto 0 0 0;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;padding-top:90px;background:linear-gradient(#0000,#160c12e6 62%)}
+#bAd:focus{outline:0}
+#ufuk p{font-size:clamp(24px,6vw,36px);line-height:1.15;font-weight:700;margin:0 auto .6em;max-width:22em}
+#ufuk .dug{justify-content:center}#ufuk .dug button{flex:0 1 auto}
+.ucus main,.ucus header{visibility:hidden}
+[hidden]{display:none!important}
+@media (min-aspect-ratio:1/1) and (min-width:760px){
+  body{font-size:21px}
+  .card{top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;width:min(36vw,30rem);margin:0 0 0 max(28px,5.5vw);padding:0}
+  .card>*{flex:none}
+  h1{font-size:clamp(56px,6.4vw,104px)} h2{font-size:clamp(38px,3.9vw,62px)}
+  .card>button{align-self:flex-start}
+}
+@media (max-height:700px) and (max-aspect-ratio:1/1){body{font-size:18px;line-height:1.36}}
+@media (prefers-reduced-motion:reduce){section{height:120svh}}
+.glyok canvas,.glyok header,.glyok #form{display:none}
+.glyok section{height:auto!important;min-height:100svh;display:flex;align-items:flex-end}
+.glyok .card{position:static;height:auto;width:100%;max-width:620px;margin:0 auto;padding:22px 20px 26px;background:var(--b)}
