@@ -18,7 +18,7 @@ button.ikinci:hover,#ses:hover,#gec:hover{background:#1a1010e8}
 #ses,#gec{font-size:16px;min-height:44px;padding:9px 14px}
 :focus-visible{outline:3px solid #f0c04a;outline-offset:3px}
 main{position:relative;z-index:2;touch-action:pan-y}
-.dokur main,.dokur canvas{touch-action:none}
+.tut main,.tut canvas{touch-action:none}
 .soluk>*{pointer-events:none!important}
 :root{--h:100vh}
 section{height:calc(var(--h)*1.5);pointer-events:none}
@@ -36,7 +36,8 @@ p{margin:0 0 .65em;max-width:33em;text-wrap:pretty}
 blockquote{margin:.1em 0 .6em;font-style:italic;font-size:1.14em;line-height:1.32}
 blockquote span{display:inline-block}
 .kim{margin-top:-.4em}
-#ipucu{position:absolute;inset:0 20px auto;margin:0 auto;text-align:center;font-weight:700;font-size:1.12em;line-height:1.25}
+#ipucu{position:absolute;inset:0 20px auto;margin:0 auto;text-align:center;font-weight:700;font-size:1.12em;line-height:1.25;pointer-events:none}
+.dokur #form{position:absolute;inset:0 20px auto}
 .card>:last-child{margin-bottom:0}
 dl{margin:0;display:grid;gap:3px}
 dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:baseline}
@@ -47,10 +48,14 @@ select{background-image:linear-gradient(45deg,#0000 50%,#241312 0),linear-gradie
 form button{margin-top:16px;width:100%}
 #ilNot{margin:.3em 0 0;font-size:.86em;opacity:.8}
 .dug{display:flex;flex-wrap:wrap;gap:10px}
-.dug button{flex:1 1 auto}
-#ufuk{position:fixed;z-index:4;inset:auto 0 0 0;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;padding-top:90px;background:linear-gradient(#0000,#160c12e6 62%)}
+.dug button{flex:1 1 auto}#bitti .dug button:first-child{flex-basis:100%}
+@media (max-width:380px){.dug .ikinci{font-size:16px;padding-left:10px;padding-right:10px}}
+#ufuk{position:fixed;z-index:4;inset:auto 0 0 0;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;padding-top:min(20vh,150px);background:linear-gradient(#0000,#160c12d9 36%,#160c12f2 70%)}
 #bAd:focus{outline:0}
-#ufuk p{font-size:clamp(24px,6vw,36px);line-height:1.15;font-weight:700;margin:0 auto .6em;max-width:22em}
+#ufuk p{font-size:clamp(19px,5vw,30px);text-wrap:balance;line-height:1.15;font-weight:700;margin:0 auto .6em;max-width:22em}
+#uYazi span{display:block;animation:belir .7s ease both}#uYazi span:nth-child(2){animation-delay:.5s}#uYazi span:nth-child(3){font-size:1.42em;margin-top:.3em;animation-delay:2.1s}
+@keyframes belir{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#uYazi span{animation:none}}
 #ufuk .dug{justify-content:center}#ufuk .dug button{flex:0 1 auto}
 .ucus main,.ucus #sayac{visibility:hidden}
 [hidden]{display:none!important}
@@ -63,10 +68,13 @@ form button{margin-top:16px;width:100%}
   .card>button{align-self:flex-start}
 }
 @media (max-height:700px) and (max-aspect-ratio:1/1){body{font-size:18px;line-height:1.36}}
-@media (max-aspect-ratio:1/1){blockquote span{padding-left:1.3em}}
-@media (max-height:460px){body{font-size:16px;line-height:1.3}h1{font-size:44px}h2{font-size:27px}form p{display:none}form button{margin-top:9px}label{margin-top:.25em}input,select,button{min-height:40px;padding-top:7px;padding-bottom:7px;font-size:17px}}
-#yil{position:fixed;z-index:3;inset:auto 0 0 0;margin:0 auto;max-width:none;padding:16vh 20px calc(env(safe-area-inset-bottom,0px) + 7vh);background:linear-gradient(#0000,#160c12b8 72%);text-align:center;font-weight:700;font-size:clamp(27px,7vw,40px);line-height:1.15;text-shadow:0 1px 14px #000c,0 0 3px #000a;pointer-events:none}
+@media (max-aspect-ratio:1/1){blockquote span{padding-left:1.3em} section:not(#giris):not(#son){box-sizing:content-box;padding-bottom:calc(var(--h)*.12)}}
+@media (max-width:350px){.dug button{padding-left:8px;padding-right:8px}}
+@media (max-width:760px) and (max-height:600px){#bSay{display:none}}
+@media (max-height:460px){#ufuk{padding-top:44px;padding-bottom:12px}#ufuk p{font-size:18px;margin-bottom:.4em}body{font-size:16px;line-height:1.3}h1{font-size:44px}h2{font-size:27px}form p{display:none}form button{margin-top:9px}label{margin-top:.25em}input,select,button{min-height:40px;padding-top:7px;padding-bottom:7px;font-size:17px}}
+#yil{position:fixed;z-index:3;inset:auto 0 0 0;margin:0 auto;max-width:none;padding:16vh 20px calc(env(safe-area-inset-bottom,0px) + 7vh);background:linear-gradient(#0000,#160c12e6 66%);text-align:center;font-weight:700;font-size:clamp(27px,7vw,40px);line-height:1.15;text-shadow:0 1px 14px #000c,0 0 3px #000a;pointer-events:none}
 #yil:empty{display:none}
+.hane{display:inline-block;width:.53em;text-align:center}
 #yil.say{font-size:clamp(46px,14vw,84px);line-height:1;font-variant-numeric:tabular-nums}
 .glyok canvas,.glyok header,.glyok #form,.glyok #son{display:none!important}
 .glyok section{height:auto!important;min-height:100vh;display:flex;align-items:flex-end}

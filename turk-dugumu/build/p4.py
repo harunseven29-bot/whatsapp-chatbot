@@ -16,7 +16,7 @@ def p4():
     <g transform="translate(-34 -57) rotate(-28)">{lale('madder','weld',1.05)}</g><g transform="translate(-61 -26) rotate(-68)">{lale('indigo','ivory',.85)}</g>
     <g transform="translate(-43 7) rotate(-112)">{karanfil('madder','ivory',.95)}</g><g transform="translate(-27 -110) rotate(-24)">{karanfil('indigo','weld',1)}</g>
     <g transform="translate(-76 -72)">{penc('turq','ivory','madder',11)}</g></g>'''
-    top=f'''<path stroke="{{green}}" stroke-width="2.6" d="M0 4 V-64"/><g transform="translate(0 -62)">{lale('madder','ivory',1.55)}</g><g transform="translate(0 -34)">{penc('indigo','weld','madder',13)}</g>'''
+    top=f'''<path stroke="{{green}}" stroke-width="2.6" d="M0 4 V-64"/><path fill="{{green}}" d="M-9 -66 H9 V-54 H-9Z"/><g transform="translate(0 -62)">{lale('madder','ivory',1.55)}</g><g transform="translate(0 -34)">{penc('indigo','weld','madder',13)}</g>'''
     vase='''<path fill="{indigo}" d="M-9 2 H9 L7 10 Q24 16 22 30 Q19 42 9 44 L12 50 H-12 L-9 44 Q-19 42 -22 30 Q-24 16 -7 10Z"/><path fill="{ivory}" d="M-18 24 h36 v3 h-36z M-15 36 h30 v2 h-30z"/><path fill="{turq}" d="M-19 27 h38 l-3 9 h-32z"/><path fill="{madder}" d="M-3 28 h6 v6 h-6z M-14 28 h5 v6 h-5z M9 28 h5 v6 h-5z"/>'''
     fl=svg(W,H1,f'<g transform="translate(98 148)">{half}<g transform="scale(-1 1)">{half}</g>{top}{vase}</g>')
     fl=outline(fl,'navy'); stamp(a,fl,0,0)
@@ -29,10 +29,10 @@ def p4b():
     H=150
     def cami(x,y,s,c,k,min_=4):
         m=''.join(f'<path fill="{{{c}}}" d="M{mx-1.6} 0 V-{mh} h3.2 V0z M{mx-2.8} -{mh*.62} h5.6 v2.4 h-5.6z M{mx-2.8} -{mh*.82} h5.6 v2.4 h-5.6z M{mx-1.6} -{mh} L{mx} -{mh+10} L{mx+1.6} -{mh}z"/>' for mx,mh in ([(-40,58),(40,58),(-31,48),(31,48)] if min_==4 else [(-31,46),(31,46)]))
-        return f'''<g transform="translate({x} {y}) scale({s})">{m}<path fill="{{{c}}}" d="M-28 0 V-14 H-24 Q-23 -22 -17 -23 Q-16 -30 -14 -31 Q-12 -46 0 -48 Q12 -46 14 -31 Q16 -30 17 -23 Q23 -22 24 -14 H28 V0Z M-.8 -54 h1.6 v7 h-1.6z M-2.5 -59 q2.5 4 5 0 q0 6 -2.5 6 t-2.5 -6z"/><path fill="{{{k}}}" d="M-13 -30 h26 v2 h-26z M-23 -14 h46 v1.6 h-46z M-20 -10 h3 v5 h-3z M-12 -10 h3 v5 h-3z M-4 -10 h3 v5 h-3z M4 -10 h3 v5 h-3z M12 -10 h3 v5 h-3z M-8 -26 h2 v4 h-2z M-1 -26 h2 v4 h-2z M6 -26 h2 v4 h-2z"/></g>'''
+        return f'''<g transform="translate({x} {y}) scale({s})">{m}<path fill="{{{c}}}" d="M-28 0 V-14 H-24 Q-23 -22 -17 -23 Q-16 -30 -14 -31 Q-12 -46 0 -48 Q12 -46 14 -31 Q16 -30 17 -23 Q23 -22 24 -14 H28 V0Z M-1 -56 h2 v9 h-2z M-3.6 -61 Q-4.4 -54 0 -54 Q4.4 -54 3.6 -61 Q3 -56.6 0 -56.6 Q-3 -56.6 -3.6 -61Z"/><path fill="{{{k}}}" d="M-13 -30 h26 v2 h-26z M-23 -14 h46 v1.6 h-46z M-20 -10 h3 v5 h-3z M-12 -10 h3 v5 h-3z M-4 -10 h3 v5 h-3z M4 -10 h3 v5 h-3z M12 -10 h3 v5 h-3z M-8 -26 h2 v4 h-2z M-1 -26 h2 v4 h-2z M6 -26 h2 v4 h-2z"/></g>'''
     a=svg(W,H,f'''<rect width="196" height="150" fill="{{navy}}"/><path fill="{{indigo}}" d="M0 58 Q50 46 98 54 T196 48 V110 H0Z"/>
     <path fill="{{ivory}}" fill-rule="evenodd" d="M156 8 a15 15 0 1 0 11 26 a12 12 0 1 1 -11 -26z"/>
-    {cami(160,96,.72,'sky','navy',2)}<path fill="{{sky}}" d="M0 88 h10 v-7 h12 v5 h14 v-9 h8 v9 h20 v-5 h10 v7 h30 v-6 h12 v6 h14 v-4 h66 V100 H0Z"/>
+    {cami(162,96,.72,'sky','sky',2)}<path fill="{{sky}}" d="M0 88 h10 v-7 h12 v5 h14 v-9 h8 v9 h20 v-5 h10 v7 h30 v-6 h12 v6 h14 v-4 h66 V100 H0Z"/>
     <g>{cami(66,100,1.12,'ivory','weld')}</g>
     <path fill="{{walnut}}" d="M0 98 Q30 90 66 96 T140 98 T196 94 V108 H0Z"/>
     <path fill="{{turq}}" d="M0 106 H196 V150 H0Z"/>''')

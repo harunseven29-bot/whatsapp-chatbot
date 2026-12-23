@@ -11,6 +11,7 @@ uniform float uTime;
 uniform vec3 uBg;
 uniform vec2 uRes;
 uniform vec2 uScr;    // perde: alt ve üst sınır (piksel)
+uniform vec2 uYan;    // yan perde: sol ve sağ sınır (piksel)
 uniform vec2 uSheen;
 uniform float uGlow;  // gök: halı kesildi, asıldı
 uniform float uSabah; // gün ağarması
@@ -49,9 +50,9 @@ vec3 gok(vec3 n){ // halı göğe asılı: +y yukarı, kaybolma noktası tepede 
   vec3 c=mix(vec3(1.,.93,.72),vec3(.97,.66,.30),smoothstep(.02,.17,a));
   c=mix(c,vec3(.80,.34,.20),smoothstep(.12,.44,a)); c=mix(c,vec3(.37,.16,.23),smoothstep(.36,.92,a)); c=mix(c,vec3(.09,.10,.23),smoothstep(.85,1.7,a));
   vec3 s=mix(vec3(.38,.60,.70),vec3(.66,.77,.76),smoothstep(.5,1.25,a)); s=mix(s,vec3(.97,.80,.50),smoothstep(1.12,1.5,a)); s=mix(s,vec3(.88,.52,.33),smoothstep(1.45,1.8,a));
-  c=mix(c,vec3(.98,.78,.56),smoothstep(0.,.5,uSabah)); float sm=smoothstep(.4,1.,uSabah); c=mix(c,s,sm); c=mix(c,vec3(1.,.93,.80),2.4*sm*(1.-sm));
+  c=mix(c,vec3(.98,.78,.56),smoothstep(0.,.5,uSabah)); float sm=smoothstep(.4,1.,uSabah); c=mix(c,s,sm); float gc=4.*sm*(1.-sm); c=mix(c,mix(vec3(1.,.90,.70),vec3(.96,.60,.44),smoothstep(.75,1.5,a)),.5*gc);
   vec2 b=vec2(n.x,n.z)/(.35+abs(n.y))*vec2(2.2,3.6); b+=vec2(n2(b*1.3+4.),n2(b*1.3+17.))*.9; float bu=0.,am=.5; vec2 qb=b*1.5+uTime*.02; for(int i=0;i<5;i++){ bu+=am*n2(qb); qb=mat2(.8,.6,-.6,.8)*qb*2.03+7.; am*=.5; }
-  c=mix(c,mix(vec3(.98,.74,.50),vec3(1.,.95,.85),uSabah),smoothstep(.47,.74,bu)*smoothstep(.10,.34,a)*mix(.34,.62,uSabah));
+  c=mix(c,mix(mix(vec3(.98,.74,.50),vec3(1.,.95,.85),uSabah),vec3(.90,.47,.38),.85*gc),smoothstep(.47,.74,bu)*smoothstep(.10,.34,a)*mix(.34,.62,max(uSabah,gc)));
   return c;
 }
 vec3 agacRenk(vec2 p,float ry){ float c=sqrt(max(0.,1.-ry*ry)); float gr=n2(vec2(p.x*.05,p.y*1.6+3.))*.5+n2(vec2(p.x*.4,p.y*5.))*.2; return vec3(.42,.25,.14)*(.35+.75*c*(.7+.3*ry))*(.75+gr); }
@@ -76,6 +77,7 @@ void main(){
   float jit=(h1(cell.x*1.37)-.5)*1.4+(n1(cell.x*.05)-.5)*3.4;
   float FW=uW>=uH?uH+20.:floor(uW)+step(p.x,240.*fract(uW))+jit*smoothstep(0.,14.,uH-uW)*smoothstep(-2.,10.,uW);
   if(uEl.y>0.&&uW<uH){ float ed=(p.x-uEl.x)/15.; FW+=uEl.y*exp(-ed*ed); }
+  float gu=uW+46.+(uKes.y>uKes.x?max(0.,-9.-uKes.x)*1.7:0.); // gücü ağacı; kesim bitince yukarı kaçar
   bool inx=p.x>=0.&&p.x<240.;
   if(inx){
     bool wov=cell.y<floor(FW)&&cell.y>=0.&&cell.y<uH;
@@ -85,17 +87,19 @@ void main(){
     vec4 k=vec4(0.);
     vec2 ps=p; float tk=floor(uTime*6.)/6.;
     if((p.y>2200.&&p.y<2221.&&p.x>58.&&p.x<79.)||(p.y>2196.&&p.y<2217.&&p.x>122.&&p.x<139.)) ps.x+=floor(sin(cell.y*.55-tk*3.)*1.3+.5); // çayın buharı
+    if(p.y>2375.&&p.y<2436.&&p.x>22.&&p.x<218.) ps.y-=step(.5,fract(uTime*1.9+(p.x<76.?.5:0.))); // halay: çalgıcılar düm'de, oyuncular tek'te bir ilmek zıplar
     if(wov) k=tx(ps,fw);
+    if(wov&&p.y>2448.&&p.y<2464.&&k.r>k.b*1.15&&k.r>.5) k.rgb*=.62+.62*step(.4,fract(uTime*.9+h1(floor(p.x/9.))));
     if(wov&&p.y>1586.&&p.y<1657.&&k.b>k.r&&h2(vec2(cell.x,cell.y+floor(uTime*(4.+3.*h1(cell.x))))*1.7+9.)>.992) k=vec4(.965,.94,.894,1.); // kağnıya yağan kar
     if(loom){
       float ao=0.;
       if(k.a<.99&&1./fw.y>1.){ ao=tx(p+vec2(-.9,1.6),fw*1.5).a*step(p.y+1.6,FW)*.75; }
       if(k.a<.995) col=warps(p,ppk,deep,wov?1.:0.)*(1.-ao*.62)*(wov?.74:1.);
-      if(!wov&&p.y>=FW-1.) col*=.72+.28*smoothstep(0.,9.,p.y-FW);
+      if(!wov&&p.y>=FW-1.) col*=mix(.72+.28*smoothstep(0.,9.,p.y-FW),1.,clamp((gu-uW-46.)/300.,0.,1.));
       // gücü ağacı
-      float gy=uW+41.-p.y; if(gy>0.&&gy<12.){ float g1=thr(p.x-.25,1.,ppk)*smoothstep(12.,9.,gy); col=mix(col,vec3(.88,.79,.58)*(.62+.38*abs(sin(p.y*2.4+floor(p.x))))*(.6+.4*smoothstep(0.,4.,gy)),g1*.8*det+g1*.35*(1.-det)); }
+      float gy=gu-5.-p.y; if(gy>0.&&gy<12.){ float g1=thr(p.x-.25,1.,ppk)*smoothstep(12.,9.,gy); col=mix(col,vec3(.88,.79,.58)*(.62+.38*abs(sin(p.y*2.4+floor(p.x))))*(.6+.4*smoothstep(0.,4.,gy)),g1*.8*det+g1*.35*(1.-det)); }
       if(p.y>=uH&&uKes.y>uKes.x){ float kt=floor(p.x*2.),ic=min(p.x-uKes.x,uKes.y-p.x)+(h1(kt)-.5)*7.; if(ic>0.&&p.y>uH+6.+5.*h1(kt+3.)&&p.y<uH+15.+ic*2.8+9.*h1(kt+7.)) col=back; } // kesilen çözgü: altı saçak, üstü yukarı sıçrar
-      float ry=(p.y-uW-46.)/5.; if(abs(ry)<1.){ col=agacRenk(p,ry); }
+      float ry=(p.y-gu)/5.; if(abs(ry)<1.){ col=agacRenk(p,ry); }
       else if(ry<-1.&&ry>-2.4) col*=.55+.45*smoothstep(-1.,-2.4,ry);
     } else {
       // saçak
@@ -134,7 +138,7 @@ void main(){
   } else if(ex<2.6&&((p.y>=0.&&p.y<min(FW,uH)))){
     float u=(ex-1.3)/1.3; float s=sqrt(max(0.,1.-u*u)); col=vec3(.36,.09,.10)*(.45+.7*s)*(.85+.3*sin(p.y*4.+ex*2.)*det);
   } else if(uCut<.5){
-    float ry=(p.y-uW-46.)/5.; if(abs(ry)<1.&&ex<22.) col=agacRenk(p,ry);
+    float ry=(p.y-gu)/5.; if(abs(ry)<1.&&ex<22.) col=agacRenk(p,ry);
   } else if(uCut>.5&&p.y>uH-1.){
     float ay=(p.y-uH-5.-(1.-uAs)*150.)/5.5, ip=abs(ex-12.); float rw=max(1.3,fw.x*.9); if(ay>0.) col=mix(col,vec3(.80,.72,.56)*(.5+.5*sqrt(max(0.,1.-ip*ip/(rw*rw))))*(.8+.2*sin(p.y*2.6+ex*2.)*det),1.-smoothstep(rw-fw.x*.5,rw+fw.x*.5,ip));
     if(abs(ay)<1.&&ex<20.) col=agacRenk(p,ay);
@@ -146,6 +150,7 @@ void main(){
   if(ex<2.6){ float sn=(1.-smoothstep(uAlt-26.,uAlt,p.y))*(1.-uGlow); col=col*(1.-.62*sn)+uBg*.10*sn; } // önceki pano: koyulur, rengi bozulmaz
   // yazı perdesi
   if(uScr.y>uScr.x){ float m=1.-smoothstep(uScr.x,uScr.y,fc.y); col=mix(col,uBg*(.92+.08*wv),m*.97); }
+  if(uYan.y>uYan.x) col=mix(col,uBg*.9,.96*(1.-smoothstep(uYan.x,uYan.y,fc.x)));
   vec2 vq=fc/uRes-.5; col*=1.-.32*dot(vq,vq)*(1.-uGlow);
   col+=(h2(fc+fract(uTime))-.5)*.012;
   o=vec4(col,1.);

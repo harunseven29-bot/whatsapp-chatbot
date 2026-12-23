@@ -1,7 +1,7 @@
 """Bütün halıyı montajlar → ../halı verisi (indeksli PNG + satır haritası)"""
 import json,sys
 from motifs import *; from runes import *
-import p1,p2,p3,p4,p5,p6,p7,p8
+import p1,p2,p3,p4,p5,p6,p7,p8,p9
 W=196
 def row(ms,h,bg,edge='ivory',pad_=3,fill=None,seed=1):
     a=np.full((h,W),IX[bg]); a[0]=a[-1]=IX[edge]; a[2]=a[-3]=IX[edge]; a[1]=a[-2]=IX['navy' if bg!='navy' else 'madder']
@@ -63,7 +63,7 @@ def sozlu(txt,h,bg,fg,size=21):
 SEP=lambda c='navy',e='ivory':stripes([(e,1),(c,2),(e,1)])
 USER=204
 from concurrent.futures import ProcessPoolExecutor
-_jobs=dict(bozkir=p1.p1,orhun=p2.p2,selcuk=p3.p3,iznik=p4.p4,istanbul=p4.p4b,canakkale=p5.p5,kagni=p6.kagni,kocatepe=p6.kocatepe,bayrak=p6.bayrak,vapur=p7.vapur,cay=p7.cay,esik=p7.esik,su=p7.su,soz=alan,**{'r_'+k:f for k,f in p8.REG.items()})
+_jobs=dict(bozkir=p1.p1,orhun=p2.p2,selcuk=p3.p3,iznik=p4.p4,istanbul=p4.p4b,canakkale=p5.p5,kagni=p6.kagni,kocatepe=p6.kocatepe,bayrak=p6.bayrak,vapur=p7.vapur,cay=p7.cay,esik=p7.esik,dugun=p9.dugun,su=p7.su,soz=alan,**{'r_'+k:f for k,f in p8.REG.items()})
 def _run(k): return k,(_jobs[k](150) if k=='soz' else _jobs[k]())
 with ProcessPoolExecutor(4) as ex: PN=dict(ex.map(_run,_jobs))
 parts=[ # aşağıdan yukarı
@@ -81,7 +81,7 @@ parts=[ # aşağıdan yukarı
  ('sep2',stripes([('ivory',1),('walnut',3),('grey',2),('walnut',3),('ivory',1)])),
  ('kagni',PN['kagni']),('sep3',SEP()),('kocatepe',PN['kocatepe']),('sep4',SEP('walnut','ivory')),('bayrak',PN['bayrak']),
  ('pitrak',row([np.kron(pitrak('ivory','weld'),np.ones((2,2),int)),rosette('turq','ivory')],28,'maroon',pad_=8,fill=[dot('weld')])),
- ('vapur',PN['vapur']),('sep5',SEP('madder')),('cay',PN['cay']),('sep6',SEP()),('esik',PN['esik']),('sep7',SEP('madder')),('su',PN['su']),
+ ('vapur',PN['vapur']),('sep5',SEP('madder')),('cay',PN['cay']),('sep6',SEP()),('esik',PN['esik']),('sep7',SEP('madder')),('dugun',PN['dugun']),('sep9',SEP()),('su',PN['su']),
  ('sep8',row([goz('ivory','turq','navy')],16,'madder',pad_=6)),
  ('soz',PN['soz']),
  ('agac',row([agac_motif(),recolor(agac_motif(),{'madder':'weld'})],28,'indigo',pad_=8,fill=[dot('weld'),STAR])),

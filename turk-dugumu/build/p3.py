@@ -13,9 +13,9 @@ def p3():
     def st(r,c): 
         q=r*.7071; return f'<g fill="{{{c}}}"><rect x="{-q}" y="{-q}" width="{2*q}" height="{2*q}"/><rect x="{-q}" y="{-q}" width="{2*q}" height="{2*q}" transform="rotate(45)"/></g>'
     md=svg(190,190,'<g transform="translate(95 95)">'+st(94,'navy')+st(92,'ivory')+st(89,'madder')+st(80,'weld')+st(78,'navy')+st(75,'ivory')+'</g>')
-    half='''<g id="h"><path fill="{navy}" d="M0 -24 L-4 -29 L-5 -39 L-8 -45 Q-13 -52 -20 -48 L-29 -43 L-22 -42 L-20 -38 L-14 -37 L-13 -28 L-12 -20 L-18 -22 Q-34 -36 -44 -34 Q-52 -32 -50 -22 L-56 -16 L-50 -14 L-56 -4 L-49 -3 L-53 8 L-46 7 L-48 19 L-41 16 L-41 27 L-34 22 L-32 31 L-26 24 L-22 14 L-17 9 L-15 20 L-22 30 L-30 32 L-27 35 L-32 39 L-26 39 L-26 44 L-21 39 L-15 34 L-12 28 L-10 32 L-17 48 L-11 46 L-8 54 L-4 48 L0 58Z"/>
+    half='''<g id="h"><path fill="{navy}" d="M0 -24 L-4 -30 L-4 -40 L-7 -47 L-8 -56 L-13 -51 Q-19 -54 -24 -49 Q-31 -46 -31 -37 L-26 -40 L-21 -39 L-19 -34 L-16 -31 L-15 -26 L-12 -20 L-18 -22 Q-34 -36 -44 -34 Q-52 -32 -50 -22 L-56 -16 L-50 -14 L-56 -4 L-49 -3 L-53 8 L-46 7 L-48 19 L-41 16 L-41 27 L-34 22 L-32 31 L-26 24 L-22 14 L-17 9 L-15 20 L-22 30 L-30 32 L-27 35 L-32 39 L-26 39 L-26 44 L-21 39 L-15 34 L-12 28 L-10 32 L-17 48 L-11 46 L-8 54 L-4 48 L0 58Z"/>
     <path fill="{turq}" d="M-19 -16 Q-34 -29 -43 -27 Q-46 -24 -44 -16 Q-32 -14 -22 -4Z"/><path stroke="{ivory}" stroke-width="1.5" d="M-22 0 L-46 -9 M-22 6 L-43 4 M-23 12 L-37 14" fill="none"/>
-    <rect fill="{weld}" x="-19" y="-45" width="3" height="3"/><path fill="{weld}" d="M-29 -43 L-22 -45 L-22 -41Z"/>
+    <rect fill="{weld}" x="-19" y="-46" width="3" height="3"/><path fill="{weld}" d="M-23 -48 Q-31 -46 -31 -37 L-26 -40 L-23 -40Z"/>
     <path fill="{madder}" d="M0 -19 L-9 -12 L-9 4 L0 14Z"/><path fill="{ivory}" d="M0 -14 L-5 -8 L-5 0 L0 6Z"/><path fill="{turq}" d="M0 22 L-6 30 L-3 42 L0 48Z"/><path stroke="{weld}" stroke-width="1.6" d="M-12 -30 h7" /></g>'''
     eg=svg(116,120,'<g transform="translate(58 58)">'+half+'<g transform="scale(-1 1)">'+half.replace(' id="h"','')+'</g></g>')
     stamp(md,outline(pad(eg),'weld'),36,36)

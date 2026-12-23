@@ -16,6 +16,6 @@ void main(){
   float depth=smoothstep(-.42,.34,vP.z);
   vec3 c=vCol*(.24+1.02*df)*(.55+.45*groove)*(.72+.56*fb)*mix(.36,1.06,depth);
   c+=vCol*rim*.30*fb; c+=vec3(.10,.09,.07)*pow(max(0.,dot(reflect(-L,N),V)),14.)*groove;
-  float m=0.; if(uPer.y>uPer.x) m=1.-smoothstep(uPer.x,uPer.y,gl_FragCoord.y); if(uPer.w>uPer.z) m=max(m,.93*(1.-smoothstep(uPer.z,uPer.w,gl_FragCoord.x)));
+  float m=0.; if(uPer.y>uPer.x) m=1.-smoothstep(uPer.x,uPer.y,gl_FragCoord.y); if(uPer.w>uPer.z) m=max(m,1.-smoothstep(uPer.z,uPer.w,gl_FragCoord.x));
   o=vec4(mix(c,uBg*.9,m*.96),1.);
 }
