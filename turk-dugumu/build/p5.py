@@ -1,8 +1,9 @@
 from motifs import *; from runes import *
 W=196
-GOVDE='''<path fill="{c}" d="M11 -1 L11 -5 L13 -9 Q16 -14 22 -14 Q28 -14 31 -9 L33 -5 L33 -1 L30 0 L30 2 L31 5 L33 8 L31 9 L31 12 L26 14 L26 16 L31 18 L34 25 L41 27 L42 31 L33 32 L32 40 L33 48 L39 58 L40 71 L47 73 L47 76 L34 76 L32 62 L25 51 L20 61 L12 71 L14 77 L9 79 L4 70 L12 58 L16 47 L16 35 L9 35 Q6 27 9 19 L16 17 L19 15 L18 12 L14 8 L14 0Z"/>'''
-KAFA='''<path fill="{c}" d="M11 -1 L11 -5 L13 -9 Q16 -14 22 -14 Q28 -14 31 -9 L33 -5 L33 -1 L30 0 L30 2 L31 5 L33 8 L31 9 L31 12 L26 14 L20 15 L18 12 L14 8 L14 0Z"/>'''
-TUFEK='''<path fill="{c}" d="M34 44 L42 42 L40 33 L29 22 L8 -12 L-1 -28 L-4 -26 L4 -10 L23 24 L33 36Z"/><path fill="{c}" d="M-1 -28 L-7 -44 L-4 -26Z"/>'''
+GOVDE='''<path fill="{c}" d="M19 1 L27 1 L27 6 L33 9 L36 18 L42 22 L43 26 L37 28 L34 25 L34 36 L36 46 L41 58 L41 71 L48 73 L48 77 L35 77 L33 61 L26 50 L21 61 L13 71 L15 77 L10 79 L5 70 L13 57 L16 45 L16 31 L10 32 Q6 20 10 10 L17 7Z"/>'''
+KAFA='''<path fill="{c}" d="M13 -9 L14 -14 Q17 -20 22 -20 Q28 -19 30 -14 L32 -9 L37 -5.500 L37 -4 L30 -5 L32 -2 L31 -1 L31 2 L27 4 L20 4 L17 1 L11 3 L12 -5Z"/>'''
+TUFEK='''<path fill="{c}" d="M32 43 L40 39 L37 30 L31 21 L20 2 L2 -25 L-1 -23 L15 5 L26 26 L30 35Z"/><path fill="{c}" d="M2 -25 L-7 -42 L-1 -23Z"/>'''
+CIZGI='''<path fill="{c}" d="M8 -9 L31 -8 V-6.700 L8 -7.600Z M12 32 h26 v1.300 h-26z"/>''' # kabalağın kenarı, palaska
 def maske(b): return svg(56,124,b.replace('{c}','{warp}'),'-8 -44 56 124')>=0
 def p5():
     H=252
@@ -24,8 +25,8 @@ def p5():
       <path fill="{dgrey}" d="M0 88 Q60 80 110 86 T196 82 V130 H0Z"/><path fill="none" stroke="{ivory}" stroke-width="1.4" d="M0 87 Q60 79 110 85 T196 81"/>'''),0,122)
     # eksik ilmekler: tek sıra, dört asker. Tüfek ile gövde arasında bir ilmeklik dokunmuş çizgi kalır.
     from scipy import ndimage as ndi
-    A=a.copy(); g=maske(GOVDE); k=maske(KAFA); t=maske(TUFEK)&~ndi.binary_dilation(k,np.ones((3,3))); ara=(ndi.binary_dilation(t,np.ones((3,3)))&~t&g)|(ndi.binary_dilation(k,np.ones((3,3)))&~k&maske(TUFEK))
-    tek=np.full(g.shape,-1); tek[g|t]=0; tek[ara]=IX['ivory']
+    A=a.copy(); k=maske(KAFA); g=maske(GOVDE)|k; t=maske(TUFEK)&~ndi.binary_dilation(k,np.ones((3,3))); ara=(ndi.binary_dilation(t,np.ones((3,3)))&~t&g)|(ndi.binary_dilation(k,np.ones((3,3)))&~k&maske(TUFEK))
+    tek=np.full(g.shape,-1); tek[g|t]=0; tek[ara]=IX['ivory']; tek[maske(CIZGI)&g&~t]=IX['ivory']
     f_=np.full_like(a,-1)
     for i in range(4): stamp(f_,tek,-6+i*48,98+[1,0,2,0][i])
     m=f_==0; hep=f_>=0; r=ndi.binary_dilation(hep,np.ones((3,3)),iterations=3)&~hep; A[r]=IX['walnut']; r=ndi.binary_dilation(hep,np.ones((3,3)))&~hep; A[r]=IX['ivory']; A[f_>0]=IX['ivory']; A[m]=0

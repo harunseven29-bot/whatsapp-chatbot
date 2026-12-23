@@ -12,7 +12,9 @@ def kagni():
         x,y=rng.integers(0,195),rng.integers(3,72); a[y:y+rng.integers(1,3),x]=IX['white']
     ox=lambda F,B,L:OKUZ.replace('{F}','{%s}'%F).replace('{B}','{%s}'%B).replace('{L}','{%s}'%L)
     back=outline(pad(svg(90,68,'<g transform="translate(4 12)">'+ox('dgrey','brown','rose')+'</g>')),'walnut'); stamp(a,back,64,32)
+    stamp(a,outline(svg(W,H,'<path fill="{brown}" d="M52 77 L118 60 L119 64 L52 82Z"/>'),'walnut'),0,0) # ok: iki öküzün arasından boyunduruğa
     front=outline(pad(svg(90,68,'<g transform="translate(4 12)">'+ox('camel','ivory','rose')+'</g>')),'walnut'); stamp(a,front,54,38)
+    stamp(a,outline(svg(W,H,'<path fill="{brown}" d="M108 54 L118 52 L119 58 L109 60Z"/><path fill="none" stroke="{brown}" stroke-width="2.400" d="M111 58 Q108 74 113 80 M117 57 Q121 70 117 79"/>'),'walnut'),0,0) # boyunduruk ve zelveler
     # kağnı
     k=svg(92,70,'''<path fill="{brown}" d="M2 40 H92 V44 H2Z M8 20 h3 v20 h-3z M58 20 h3 v20 h-3z M33 18 h3 v22 h-3z"/>
     <path fill="{weld}" d="M6 33 h50 v6 h-50z M6 25 h46 v6 h-46z M8 18 h38 v6 h-38z"/><path fill="{grey}" d="M56 33 q9 0 13 3 q-4 3 -13 3z M52 25 q9 0 13 3 q-4 3 -13 3z M46 18 q9 0 13 3 q-4 3 -13 3z"/><path fill="{brown}" d="M53 33 h2 v6 h-2z M49 25 h2 v6 h-2z M43 18 h2 v6 h-2z"/>
@@ -30,15 +32,16 @@ def kagni():
 def kocatepe():
     H=146
     a=svg(W,H,'''<rect width="196" height="140" fill="{maroon}"/><path fill="{madder}" d="M0 22 Q50 14 98 20 T196 16 V140 H0Z"/><path fill="{orange}" d="M0 44 Q50 34 98 40 T196 36 V140 H0Z"/><path fill="{weld}" d="M0 68 Q50 58 98 64 T196 58 V140 H0Z"/><path fill="{ivory}" d="M0 90 Q50 82 98 86 T196 80 V140 H0Z"/>''')
-    sun=svg(80,80,'<g transform="translate(40 40)">'+''.join(f'<path transform="rotate({k*15})" d="M-1.6 -26 L0 -38 L1.6 -26Z" fill="{{ivory}}"/>' for k in range(24))+'<circle r="23" fill="{ivory}"/><circle r="20" fill="{weld}"/><circle r="17" fill="{ivory}"/></g>'); stamp(a,sun,8,62)
+    sun=svg(80,80,'<g transform="translate(40 40)">'+''.join(f'<path transform="rotate({k*15})" d="M-1.6 -26 L0 -38 L1.6 -26Z" fill="{{ivory}}"/>' for k in range(24))+'<circle r="23" fill="{ivory}"/><circle r="21" fill="{orange}"/><circle r="17.500" fill="{weld}"/></g>'); stamp(a,sun,8,62)
     hill=svg(W,60,'''<path fill="{walnut}" d="M0 48 L14 42 L22 43 L34 36 L46 35 L56 28 L66 27 L74 20 L84 19 L92 12 L104 10 L112 13 L122 12 L132 18 L146 20 L158 27 L172 29 L184 36 L196 38 V60 H0Z"/>
     <path fill="{maroon}" d="M30 60 L46 44 L60 40 L74 30 L90 24 L82 36 L68 46 L58 60Z M112 24 L134 30 L150 40 L170 60 H140 L128 44Z"/>'''); stamp(a,hill,0,90)
-    m=svg(66,100,'''<g transform="scale(.94)"><g fill="{walnut}"><g transform="translate(31 21) scale(.8) translate(-31 -21)"><path d="M22 -1 Q20 -7 21 -9 L40 -12 Q43 -11 41.500 0 Q40 3 38 4 L22 3Z"/>
+    m=svg(66,100,'''<g transform="scale(.94)"><g fill="{walnut}" transform="rotate(-5 32 60)"><g transform="translate(31 21) scale(.8) translate(-31 -21)"><path d="M21 3 L17.500 -10 Q30 -17 44.500 -12 L41 3Z"/>
     <path d="M23 3 L39 2 L40 10 L38 16 L39 21 L29 24 L28 19 L23 19 L22 16.6 L23 15 L21.6 13.6 L22.6 12 L18.600 10.6 L22.4 5.500Z"/></g>
-    <path d="M29 20 L39 18 L48 22 Q55 28 56 40 L58 54 L62 72 L63 80 L50 82 L36 80 L22 79 L23 66 L24 54 L23 44 L22 34 L25 26Z"/>
-    <path d="M26 77 L37 78 L33 86 L24 91 L22 94 L23 97 L9 97 L9 94 L16 91 L21 85Z M46 79 L58 78 L57 90 L60 97 L61 100 L48 100 L50 95 L47 87Z"/>
-    <path d="M27 27 L17 37 L11 47 L12 51 L16 52 L20 49 L27 41Z"/><path d="M11 49 L13 34 L16 23 L18 17 L22 15 L25 18 L22 24 L19 38 L17 50Z"/></g>
-    <path fill="none" stroke="{orange}" stroke-width="1.3" d="M23 30 L24 43 L18 50.5 M26 55 L55 53.4 M20.4 24 L17.6 37 M29 24.4 L38 22"/><path fill="none" stroke="{orange}" stroke-width="1.1" d="M40 58 L42 78 M24 7.200 L38 6.400"/></g>''','-2 -14 66 100')
+    <path d="M29 20 L39 18 L47 22 Q52 28 52 40 L52 51 L58 74 L44 76 L27 74 L26 52 L24 34 L26 25Z"/>
+    <path d="M28 23 L31 34 L14 45 L8 45 L7 40 L15 22 L18 17 L22 16 L23 20 L20 25 L14.500 37Z"/>
+    <path d="M45 22 L62 40 L61 44 L50 52 L47 47 L54 41 L45 33Z"/>
+    <path d="M28 72 L42 73 L36 84 L25 92 L24 99 L7 98 L8 95 L16 92 L22 82Z M43 73 L57 73 L57 84 L64 98 L64 104 L52 104 L48 88Z"/></g>
+    <path fill="none" stroke="{orange}" stroke-width="1.3" d="M22 54 L50 50"/></g>''','-2 -14 66 100')
     stamp(a,m,76,6)
     return a
 def bayrak():

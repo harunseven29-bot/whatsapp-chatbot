@@ -18,7 +18,21 @@ def akdeniz():
     a=svg(W,R,'<rect width="196" height="64" fill="{weld}"/>'+dag([(30,38,40),(80,44,44),(134,40,42),(180,36,40)],'indigo','white',46)+'<path fill="{turq}" d="M0 40 H196 V64 H0Z"/>'); dalga(a,41,58)
     stamp(a,svg(W,R,'<path fill="{green}" d="M0 52 Q50 44 98 56 T196 50 V64 H0Z"/>'),0,0)
     stamp(a,O(agac(26,60,'dgreen','orange',1.150)+agac(172,60,'dgreen','orange',1.150)+agac(72,62,'dgreen','orange',.8)+agac(126,62,'dgreen','orange',.8)),0,0); return a
+def kavak(x,y,h,w=5): return f'<path fill="{{brown}}" d="M{x-1} {y-6} h2 v6 h-2z"/><path fill="{{dgreen}}" d="M{x} {y-h} Q{x+w} {y-h*.55} {x+w*.7} {y-5} H{x-w*.7} Q{x-w} {y-h*.55} {x} {y-h}Z"/><path fill="{{green}}" d="M{x-1} {y-h*.8} Q{x-w*.7} {y-h*.5} {x-w*.4} {y-8} H{x-1}Z"/>'
+def bugday(a,y=53):
+    stamp(a,svg(W,R,'<path fill="{weld}" d="M0 54 Q60 48 120 54 T196 52 V64 H0Z"/>'),0,0)
+    b=motif('.x.\nxxx\nx.x\nxxx\nx.x\n.o.\n.o.\n.o.\n.o.',{'x':'orange','o':'brown'})
+    for x in range(1,194,5): stamp(a,b,x,y+(x//5)%3)
+def kara():
+    a=svg(W,R,'<rect width="196" height="64" fill="{sky}"/><circle cx="150" cy="17" r="10" fill="{weld}"/><path fill="{indigo}" d="M0 34 Q36 14 78 30 Q120 12 160 28 T196 26 V64 H0Z"/><path fill="{green}" d="M0 44 Q50 32 110 42 T196 38 V64 H0Z"/>')
+    ev=lambda x,y,w:f'<path fill="{{white}}" d="M{x} {y} h{w} v16 h-{w}z"/><path fill="{{madder}}" d="M{x-3} {y} L{x+w/2} {y-9} L{x+w+3} {y}Z"/><path fill="{{brown}}" d="M{x+w/2-2} {y+7} h5 v9 h-5z"/><path fill="{{indigo}}" d="M{x+3} {y+4} h4 v4 h-4z M{x+w-7} {y+4} h4 v4 h-4z"/>'
+    stamp(a,O(''.join(kavak(x,56,h) for x,h in [(14,44),(26,50),(38,42),(172,46),(184,40)])+ev(62,40,24)+ev(96,38,28)+'<g transform="translate(-12 5)"><path fill="{brown}" d="M116 22 h12 l-2 4 h-8z"/><path fill="{white}" d="M119 12 h6 l3 7 h-9z"/><path fill="{walnut}" d="M124 14 h5 v4 h-3z"/><path fill="{orange}" d="M112 8 h7 v2 h-7z M121 19 h1.200 v4 h-1.200z"/><path fill="{white}" d="M118 6 h4 v7 h-4z"/></g>'),0,0)
+    bugday(a); return a
 def ic():
+    a=svg(W,R,'<rect width="196" height="64" fill="{sky}"/><path fill="{rose}" d="M0 26 Q90 16 196 26 V64 H0Z"/><path fill="{indigo}" d="M44 48 L98 8 L112 5 L126 10 L184 48Z"/><path fill="{white}" d="M76 24 L98 8 L112 5 L126 10 L146 23 L138 22 L132 29 L122 21 L113 28 L104 20 L94 27 L88 21Z"/><path fill="{camel}" d="M0 46 Q60 38 120 46 T196 44 V64 H0Z"/>')
+    stamp(a,O('<path fill="{camel}" d="M16 30 h28 v26 h-28z"/><path fill="{brown}" d="M13 30 L30 6 L47 30Z"/><path fill="{ivory}" d="M29.300 2 h1.400 v5 h-1.400z M16 30 h28 v2 h-28z M22 38 h16 v18 h-16z"/><path fill="{walnut}" d="M25 56 V46 Q30 38 35 46 V56Z"/><path fill="{turq}" d="M18 34 h2 v2 h-2z M24 34 h2 v2 h-2z M30 34 h2 v2 h-2z M36 34 h2 v2 h-2z M41 34 h2 v2 h-2z"/>'+''.join(kavak(x,57,h) for x,h in [(162,30),(172,36),(182,32)])),0,0)
+    bugday(a); return a
+def kapadokya():
     a=svg(W,R,'<rect width="196" height="64" fill="{sky}"/><path fill="{rose}" d="M0 30 Q90 20 196 30 V64 H0Z"/><path fill="{camel}" d="M0 42 Q60 34 120 42 T196 40 V64 H0Z"/>')
     stamp(a,O(''.join(f'<path fill="{{ivory}}" d="M{x-9} 54 L{x-4} {t+8} H{x+4} L{x+9} 54Z"/><path fill="{{brown}}" d="M{x-6} {t+8} L{x} {t} L{x+6} {t+8}Z"/><rect x="{x-1.5}" y="{t+22}" width="3" height="5" fill="{{walnut}}"/>' for x,t in [(24,18),(44,10),(64,20)])+'<path fill="{madder}" d="M104 20 a12 12 0 1 1 24 0 q0 7 -8 14 h-8 q-8 -7 -8 -14z"/><path fill="{weld}" d="M113 8 q3 -1 6 0 q3 12 -1 26 h-4 q-4 -14 -1 -26z"/><path fill="{brown}" d="M112 38 h8 v6 h-8z"/><path stroke="{walnut}" stroke-width=".9" d="M112 34 v5 M120 34 v5"/><path fill="{turq}" d="M152 12 a8 8 0 1 1 16 0 q0 5 -5 9 h-6 q-5 -4 -5 -9z"/><path fill="{brown}" d="M157 24 h6 v4 h-6z"/>'),0,0)
     stamp(a,svg(W,R,'<path fill="{weld}" d="M0 54 Q60 48 120 54 T196 52 V64 H0Z"/>'),0,0)
@@ -49,5 +63,5 @@ def gurbet():
         if (a[y:y+2,x:x+2]==IX['walnut']).all(): a[y:y+2,x:x+2]=IX['weld']
     fr=a==IX['navy']; scatter(a,fr,[dot('ivory')],gap=6,sym=False,seed=4,loose=True)
     stamp(a,O('<path fill="{white}" d="M86 14 Q90 10 98 10 H132 Q142 12 144 16 Q140 20 132 20 H98 Q88 20 86 14Z M88 14 L80 2 H86 L98 12Z M112 18 L98 32 H104 L126 18Z"/><path fill="{madder}" d="M80 2 H86 L93 9 L86 12Z"/><path fill="{indigo}" d="M104 13h3v3h-3z M110 13h3v3h-3z M116 13h3v3h-3z M122 13h3v3h-3z M134 12h5v3h-4z"/><path fill="{brown}" d="M20 44 h26 v17 h-26z"/><path fill="none" stroke="{weld}" stroke-width="2" d="M28 44 v-5 h10 v5"/><path fill="{weld}" d="M20 50 h26 v2 h-26z M26 44 h2 v17 h-2z M38 44 h2 v17 h-2z"/>','sky'),0,0); return a
-REG=dict(marmara=marmara,ege=ege,akdeniz=akdeniz,ic=ic,karadeniz=karadeniz,dogu=dogu,guney=guney,gurbet=gurbet)
-if __name__=='__main__': show(np.concatenate([np.concatenate([f() for f in list(REG.values())[i::2]]) for i in (0,1)],1),'onizleme/p8.png',4)
+REG=dict(marmara=marmara,ege=ege,akdeniz=akdeniz,ic=ic,kara=kara,kapadokya=kapadokya,karadeniz=karadeniz,dogu=dogu,guney=guney,gurbet=gurbet)
+if __name__=='__main__': show(np.concatenate([np.concatenate([f() for f in list(REG.values())[i:i+5]]) for i in (0,5)],1),'onizleme/p8.png',4)

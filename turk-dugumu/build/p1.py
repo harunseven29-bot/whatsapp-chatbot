@@ -51,7 +51,7 @@ def p1():
     <path fill="{orange}" d="M0 176 Q60 168 110 174 T196 172 L196 206 L0 206Z"/>
     <rect y="198" width="196" height="64" fill="{madder}"/>''')
     # güneş: sekiz kollu
-    sun=svg(61,61,'''<g transform="translate(30.5 30.5)">'''+''.join(f'<path transform="rotate({k*22.5})" fill="{{{"weld" if k%2 else "orange"}}}" d="M-4 -17 L0 -30 L4 -17Z"/>' for k in range(16))+'''<circle r="19" fill="{ivory}"/><circle r="17" fill="{weld}"/><circle r="12" fill="{madder}"/><path fill="{ivory}" d="M-2 -9h4v7h7v4h-7v7h-4v-7h-7v-4h7z"/><rect x="-2" y="-2" width="4" height="4" fill="{weld}"/></g>''')
+    sun=svg(61,61,'''<g transform="translate(30.5 30.5)">'''+''.join(f'<path transform="rotate({k*22.5})" fill="{{{"weld" if k%2 else "orange"}}}" d="M-4 -17 L0 -30 L4 -17Z"/>' for k in range(16))+'''<circle r="19" fill="{ivory}"/><circle r="17" fill="{weld}"/><circle r="12" fill="{madder}"/><path fill="{ivory}" d="M-6.500 -6.500h13v13h-13z"/><path transform="rotate(45)" fill="{ivory}" d="M-6.500 -6.500h13v13h-13z"/><circle r="4" fill="{madder}"/><circle r="2" fill="{weld}"/></g>''')
     stamp(a,outline(pad(sun),'navy'),134,6)
     free=np.zeros_like(a,bool); free[3:96]=True; free[3:74,128:]=False; free[24:,12:130]=False
     scatter(a,free,[star8('ivory','weld'),STAR,dot('sky'),dot('ivory')],gap=6,sym=False,seed=11,loose=True)

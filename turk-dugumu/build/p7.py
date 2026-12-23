@@ -8,16 +8,16 @@ def vapur():
     <path fill="{ivory}" d="M22 60 h18 v12 h-18z M28 40 h7 v20 h-7z M26 48 h11 v3 h-11z"/><path fill="{madder}" d="M26 40 L31.5 32 L37 40Z M20 60 l4 -4 h14 l4 4z"/><path fill="{walnut}" d="M31 24 h1.4 v9 h-1.4z M24 64 h3 v5 h-3z M31 64 h3 v5 h-3z M36 64 h2 v5 h-2z M30 43 h3 v4 h-3z"/><path fill="{flag}" d="M32.4 24 h9 v5 h-9z"/><path fill="{brown}" d="M12 72 q18 -4 40 0 v3 h-40z"/>''')
     for r,y in enumerate(range(76,112,7)):
         s=svg(W+20,8,''.join(f'<path fill="none" stroke="{{{["ivory","sky","indigo"][r%3]}}}" stroke-width="1.3" d="M{x} 6 q3 -6 7 -4 q3 2 1 4 q5 0 8 -2"/>' for x in range(-8+(r%2)*8,W+20,16))); stamp(a,s[:,:W],0,y)
-    v=svg(130,64,'''<path fill="{white}" d="M4 40 H124 L116 58 H14Z"/><path fill="{walnut}" d="M8 48 H121 L116 58 H14Z"/><path fill="{madder}" d="M12 55 H117.500 L116 58 H14Z"/>
+    v=svg(104,51,'''<path fill="{white}" d="M4 40 H124 L116 58 H14Z"/><path fill="{walnut}" d="M8 48 H121 L116 58 H14Z"/><path fill="{madder}" d="M12 55 H117.500 L116 58 H14Z"/>
     <path fill="{ivory}" d="M10 28 H112 V40 H10Z M20 17 H98 V28 H20Z M84 8 H100 V17 H84Z"/><path fill="{white}" d="M8 26 H116 V29 H8Z M18 15 H102 V18 H18Z M82 6 H102 V9 H82Z"/>
     <path fill="{weld}" d="M46 1 h17 l-1 15 h-15z"/><path fill="{walnut}" d="M46 1 h17 v4 h-17z"/><path fill="{madder}" d="M52 8 h5 v5 h-5z"/><path fill="{indigo}" d="'''+' '.join(f'M{x} 31 h5 v5 h-5z' for x in range(14,108,9))+' '+' '.join(f'M{x} 20 h5 v5 h-5z' for x in range(24,94,9))+''' M87 10 h11 v4 h-11z"/><path fill="{walnut}" d="M6 26 h1.500 v-14 h-1.500z M108 26 h1.400 v-20 h-1.400z"/><path fill="{flag}" d="M-3 12 h9 v6 h-9z"/>''','-3 -2 130 64')
-    stamp(a,outline(pad(v),'navy'),50,32)
-    sm=svg(60,14,'<path fill="{grey}" d="M54 14 Q46 6 34 8 Q24 2 14 6 Q6 4 0 8 Q10 10 18 10 Q30 14 42 12 Q48 12 50 14Z"/>'); stamp(a,sm,50,18)
+    stamp(a,outline(pad(v),'navy'),44,26)
+    sm=svg(60,14,'<path fill="{grey}" d="M54 14 Q46 6 34 8 Q24 2 14 6 Q6 4 0 8 Q10 10 18 10 Q30 14 42 12 Q48 12 50 14Z"/>'); stamp(a,sm,36,14)
     # simit atan el
-    h=svg(60,44,'''<path fill="{madder}" d="M60 24 L38 30 L42 44 L60 40Z"/><path fill="{ivory}" d="M37 29 l4 -1 l4 15 l-4 1z"/><path fill="{rose}" d="M39 30 L28 26 L18 22 L16 25 L24 30 L17 31 L18 34 L28 36 L41 42Z"/>
-    <circle cx="13" cy="21" r="8.6" fill="none" stroke="{brown}" stroke-width="6"/><path fill="{ivory}" d="M6 14 h2 v2 h-2z M12 11 h2 v2 h-2z M19 15 h2 v2 h-2z M4 20 h2 v2 h-2z M7 27 h2 v2 h-2z M13 29 h2 v2 h-2z M20 25 h2 v2 h-2z M9 12 h1 v1 h-1z"/><path fill="{rose}" d="M18 22 L20 18 L23 20 L24 26Z"/>''')
-    stamp(a,outline(pad(h),'navy'),136,66)
-    g=svg(W,H,f'<g transform="translate(112 74) rotate(8)">{marti(1,.95)}</g><g transform="translate(152 16)">{marti(-1,.72)}</g><g transform="translate(74 10)">{marti(1,.55)}</g><g transform="translate(184 40)">{marti(-1,.5)}</g>')
+    h=svg(75,55,'''<path fill="{madder}" d="M60 24 L38 30 L42 44 L60 40Z"/><path fill="{ivory}" d="M37 29 l4 -1 l4 15 l-4 1z"/><path fill="{rose}" d="M39 30 L28 26 L18 22 L16 25 L24 30 L17 31 L18 34 L28 36 L41 42Z"/>
+    <circle cx="13" cy="21" r="8.6" fill="none" stroke="{brown}" stroke-width="6"/><path fill="{ivory}" d="M6 14 h2 v2 h-2z M12 11 h2 v2 h-2z M19 15 h2 v2 h-2z M4 20 h2 v2 h-2z M7 27 h2 v2 h-2z M13 29 h2 v2 h-2z M20 25 h2 v2 h-2z M9 12 h1 v1 h-1z"/><path fill="{rose}" d="M18 22 L20 18 L23 20 L24 26Z"/>''','0 0 60 44')
+    stamp(a,outline(pad(h),'navy'),128,58)
+    g=svg(W,H,f'<g transform="translate(94 94) rotate(6)">{marti(1,1.15)}</g><g transform="translate(152 16)">{marti(-1,.72)}</g><g transform="translate(74 10)">{marti(1,.55)}</g><g transform="translate(184 40)">{marti(-1,.5)}</g>')
     stamp(a,outline(g,'navy'),0,0); return a
 def cay():
     a=svg(W,H,'''<rect width="196" height="112" fill="{turq}"/><path fill="{sky}" d="M12 0 H184 V70 H12Z"/><path fill="{green}" d="M12 48 Q50 34 92 46 T184 42 V70 H12Z"/><path fill="{ivory}" d="M14 40 h12 v14 h-12z M28 44 h9 v10 h-9z M150 34 h12 v12 h-12z M166 38 h11 v10 h-11z"/><path fill="{madder}" d="M12 40 l8 -7 l8 7z M148 34 l8 -7 l8 7z M26 44 l6 -5 l7 5z M164 38 l7 -6 l8 6z"/>
@@ -40,6 +40,7 @@ def cay():
     for x,y in ((44,36),(104,40)):
         g=svg(60,96,f'<g transform="translate(30 24)">{K if x>50 else ""}{B}</g>'); g=outline(pad(g),'navy'); stamp(a,g,x-31,y-23)
         st=svg(60,30,f'<g transform="translate(30 26)">{S}</g>'); stamp(a,st,x-30,y-22)
+    ks=svg(56,12,'<path fill="{grey}" d="M4 5 Q4 2 10 2 Q17 2 18 4.500 L52 4 V6.500 L18 6.500 Q16 9 10 9 Q4 9 4 5Z"/><path fill="{white}" d="M6 4 Q8 3 12 3.500 V5 H6Z"/>'); stamp(a,outline(pad(ks),'navy'),15,32) # kaşık bardağın üstünde: yeter
     k=svg(30,14,'<path fill="{white}" d="M2 4 h9 v9 h-9z M13 6 h8 v7 h-8z"/><path fill="{sky}" d="M9 4 h2 v9 h-2z M19 6 h2 v7 h-2z"/>'); stamp(a,outline(pad(k),'navy'),64,92)
     # nazar boncuğu
     n=svg(22,40,'<path fill="{ivory}" d="M10.300 0 h1.400 v18 h-1.400z"/><circle cx="11" cy="27" r="10" fill="{indigo}"/><circle cx="11" cy="27" r="6.600" fill="{white}"/><circle cx="11" cy="27" r="4.200" fill="{sky}"/><circle cx="11" cy="27" r="2" fill="{walnut}"/>'); stamp(a,outline(pad(n),'navy'),14,0) if False else stamp(a,outline(pad(n),'white'),174,56)
@@ -50,12 +51,6 @@ def esik():
     <path fill="{walnut}" d="M10 0 H72 V86 H10Z"/><path fill="{weld}" d="M14 0 H68 V86 H14Z"/><path fill="{orange}" d="M14 60 H68 V86 H14Z"/><path fill="{dgreen}" d="M14 0 H36 L36 92 L14 86Z"/><path fill="{green}" d="M17 4 H33 V36 H17Z M17 42 H33 V82 L17 80Z"/><circle cx="33" cy="48" r="2" fill="{weld}"/>''')
     # içerideki halı görünür
     stamp(a,svg(32,12,'<path fill="{madder}" d="M4 0 H28 L32 12 H0Z"/><path fill="{navy}" d="M8 3 H24 L26 9 H6Z"/><path fill="{ivory}" d="M14 5 h4 v2 h-4z"/>'),36,72)
-    def ayk(c,o,k=1):
-        return f'<path fill="{{{c}}}" d="M0 9 Q0 2 5 1 L12 2 Q14 6 22 7 Q27 8 27 12 V14 H0Z"/><path fill="{{{o}}}" d="M0 14 H27 V16.500 H0Z M11 4 l5 3 l-1 1 l-5 -2z"/>'
-    x=8; 
-    for i,(c,o,s) in enumerate([('walnut','grey',1),('madder','ivory',.8),('indigo','white',.9),('weld','walnut',.55),('turq','white',.6),('rose','maroon',.8)]):
-        g=svg(int(30*s)+2,int(18*s)+2,f'<g transform="scale({s})">{ayk(c,o)}</g>'); g=outline(pad(g),'walnut'); 
-        stamp(a,g,x+3,96-g.shape[0]+2); stamp(a,g,x,100-g.shape[0]+3+3); x+=int(30*s)+5
     # soba
     s=svg(70,112,'''<path fill="{dgrey}" d="M30 0 h9 v30 h-9z"/><path fill="{grey}" d="M32 0 h2 v30 h-2z"/><path fill="{walnut}" d="M10 30 h50 v5 h-50z M14 35 h42 v44 h-42z M10 79 h50 v4 h-50z M14 83 h5 v11 h-5z M51 83 h5 v11 h-5z"/><path fill="{dgrey}" d="M17 37 h4 v40 h-4z"/>
     <path fill="{orange}" d="M25 44 h22 v14 h-22z"/><path fill="{weld}" d="M27 58 q2 -9 5 -7 q2 -8 5 -4 q3 -3 4 3 q4 0 4 8z"/><path fill="{walnut}" d="M31 44 h1.600 v14 h-1.600z M38 44 h1.600 v14 h-1.600z"/><path fill="{grey}" d="M25 64 h22 v9 h-22z"/><path fill="{walnut}" d="M34 67 h4 v3 h-4z"/>''')
@@ -65,6 +60,17 @@ def esik():
     # mandalina tabağı
     t=svg(30,20,'<circle cx="9" cy="10" r="5.500" fill="{orange}"/><circle cx="20" cy="10" r="5.500" fill="{orange}"/><circle cx="14.500" cy="6" r="5.500" fill="{weld}"/><path fill="{green}" d="M14 0 h4 v2 h-4z"/><path fill="{white}" d="M0 13 H29 L24 19 H5Z"/><path fill="{indigo}" d="M4 15 h21 v1.500 h-21z"/>'); stamp(a,outline(pad(t),'navy'),84,44)
     a[64:66,80:118]=IX['walnut']; a[66:84,84:87]=IX['walnut']; a[66:84,111:114]=IX['walnut']
+    # eşik kirişi ve kapı önü taşı: ayakkabılar dışarıda, soba içeride
+    a[87:93]=IX['brown']; a[86]=IX['walnut']; a[93]=IX['walnut']; a[89,::1]=np.where((np.arange(W)//17)%3==0,IX['camel'],IX['brown']); a[94:]=IX['grey']
+    for y,o in ((102,0),(110,24)): a[y]=IX['dgrey']
+    for x in (30,82,140,186): a[94:102,x]=IX['dgrey']
+    for x in (10,58,112,164): a[103:110,x]=IX['dgrey']
+    def ayk(c,o,k=1):
+        return f'<path fill="{{{c}}}" d="M0 9 Q0 2 5 1 L12 2 Q14 6 22 7 Q27 8 27 12 V14 H0Z"/><path fill="{{{o}}}" d="M0 14 H27 V16.500 H0Z M11 4 l5 3 l-1 1 l-5 -2z"/>'
+    x=8; 
+    for i,(c,o,s) in enumerate([('walnut','grey',1),('madder','ivory',.8),('indigo','white',.9),('weld','walnut',.55),('turq','white',.6),('rose','maroon',.8)]):
+        g=svg(int(30*s)+2,int(18*s)+2,f'<g transform="scale({s})">{ayk(c,o)}</g>'); g=outline(pad(g),'walnut'); 
+        stamp(a,g,x+3,99-g.shape[0]+2); stamp(a,g,x,104-g.shape[0]+3+2); x+=int(30*s)+5
     # duvar: aile fotoğrafı ve halı
     f=svg(26,30,'<path fill="{brown}" d="M0 0 H26 V30 H0Z"/><path fill="{camel}" d="M3 3 H23 V27 H3Z"/><path fill="{walnut}" d="M6 27 V18 Q9 14 12 18 V27Z M14 27 V20 Q17 16 20 20 V27Z"/><circle cx="9" cy="13" r="3" fill="{walnut}"/><circle cx="17" cy="15" r="2.700" fill="{ivory}"/>'); stamp(a,outline(pad(f),'walnut'),84,7)
     return a

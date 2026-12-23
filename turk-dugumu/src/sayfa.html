@@ -12,7 +12,7 @@
 <header>
   <p id="sayac"><b>1</b> ilmek</p>
   <button id="gec" type="button" hidden>Geç</button>
-  <button id="ses" type="button" aria-pressed="false">Sesi aç</button>
+  <button id="ses" type="button">Sesi aç</button>
 </header>
 <main>
   <section id="giris" data-k="giris"><div class="card">
@@ -23,14 +23,14 @@
   <section data-k="elibelinde"><div class="card">
     <h2>Aşağıdan yukarı</h2>
     <p>Halı böyle dokunur. Usta bir günde yedi bin kadar ilmek atar; bunda yüz güne yakın iş var. Sen kaydır, ben dokuyayım.</p>
-    <p>İlk sıradaki motifin adı eli belinde. Ana demek.</p>
+    <p>İlk sıradaki motifin adı elibelinde. Ana demek.</p>
   </div></section>
   <section data-k="bozkir"><div class="card">
     <h2>Atın kuyruğu da düğümlü</h2>
     <p>Bilinen en eski düğümlü halı Altaylar'da, Pazırık'ta, buz tutmuş bir mezardan çıktı. Yaklaşık iki bin üç yüz yaşında; üstündeki atların kuyruğu düğümlü. Kimin dokuduğu hâlâ tartışılıyor. Hangi düğümle dokunduğu belli: bu düğümle.</p>
   </div></section>
   <section data-k="orhun"><div class="card">
-    <h2>Görür gözüm görmez gibi</h2>
+    <h2>Taşa yazılan yas</h2>
     <p>Yıl 732. Bilge Kağan, ölen kardeşi Kül Tigin için taşa yazdırıyor:</p>
     <blockquote>Körür közüm körmez teg,<br>bilir biligim bilmez teg boltı.</blockquote>
     <p>Bin üç yüz yıl önce söylenmiş. Çevirmeme gerek var mı?</p>
@@ -46,11 +46,11 @@
   </div></section>
   <section data-k="iznik"><div class="card">
     <h2>Lale</h2>
-    <p>Bozkırın yaban çiçeği. Eski yazıda lale, hilâl ve Allah aynı harflerle yazılır. İznik çinisine, kaftana, mezar taşına hep onun girmesi bundandır, denir.</p>
+    <p>Bozkırın yaban çiçeği. Eski yazıda lale, hilâl ve Allah aynı harflerle yazılır. Çiniye de kaftana da mezar taşına da bu yüzden girdiği söylenir.</p>
   </div></section>
   <section data-k="istanbul"><div class="card">
-    <h2>Kalfalık eseri</h2>
-    <p>Süleymaniye bittiğinde Sinan altmışını çoktan geçmişti. Ona böyle dediği anlatılır. “Ustalık eserim” demek için Selimiye'yi, seksen küsur yaşını bekledi.</p>
+    <h2>“Kalfalık eserim”</h2>
+    <p>Sinan'ın bunu Süleymaniye için söylediği anlatılır. Yetmişine yaklaşmıştı.</p>
   </div></section>
   <section data-k="canakkale"><div class="card">
     <h2>Eksik ilmek</h2>
@@ -103,15 +103,16 @@
   </div></section>
   <section data-k="son" id="son"><div class="card">
     <form id="form">
-      <h2>Halının son sırası boş</h2>
+      <h2>Halının son karışı boş</h2>
       <p>İki soru soracağım, başka da sormayacağım.</p>
       <label for="ad">Adın ne?</label>
       <input id="ad" name="ad" maxlength="18" autocomplete="given-name" autocapitalize="words" spellcheck="false" required>
       <label for="il">Nerelisin?</label>
-      <select id="il" name="il" required><option value="">Memleketini seç</option></select>
+      <select id="il" name="il" required aria-describedby="ilNot"><option value="">Memleketini seç</option></select>
+      <p id="ilNot">Sorulduğunda ilk söylediğin yer.</p>
       <button type="submit">Son ilmekleri at</button>
     </form>
-    <p id="ipucu" role="status" hidden></p>
+    <p id="ipucu" role="status"></p>
     <div id="bitti" hidden>
       <h2 id="bAd"></h2>
       <p id="bIl"></p>
@@ -121,7 +122,7 @@
   </div></section>
 </main>
 <p id="yil" aria-hidden="true"></p>
-<div id="ufuk" hidden><p id="uYazi"></p><div class="dug"><button id="don" type="button">Adıma dön</button><button id="basa" type="button" class="ikinci">Baştan doku</button></div></div>
+<div id="ufuk" hidden><p id="uYazi"></p><div class="dug"><button id="don" type="button" aria-describedby="uYazi">Adıma dön</button><button id="basa" type="button" class="ikinci">Baştan doku</button></div></div>
 <script>/*VERI*/</script>
 <script>/*SES*/</script>
 <script>/*ANA*/</script>

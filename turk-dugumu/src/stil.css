@@ -5,7 +5,7 @@
 :root{color-scheme:dark;--bg:#4a1216;--ink:#f3e9d4;--yun:#e8dcc0}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.42 Grenze,"Iowan Old Style",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:400 20px/1.42 Grenze,"Iowan Old Style",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 canvas{position:fixed;top:0;left:0;width:100%;height:100%;display:block;touch-action:pan-y}
 header{position:fixed;z-index:3;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));pointer-events:none}
 header>*{pointer-events:auto}
@@ -17,7 +17,9 @@ button.ikinci,#ses,#gec{background:#1a1010b8;color:var(--ink);box-shadow:inset 0
 button.ikinci:hover,#ses:hover,#gec:hover{background:#1a1010e8}
 #ses,#gec{font-size:16px;min-height:44px;padding:9px 14px}
 :focus-visible{outline:3px solid #f0c04a;outline-offset:3px}
-main{position:relative;z-index:2}
+main{position:relative;z-index:2;touch-action:pan-y}
+.dokur main,.dokur canvas{touch-action:none}
+.soluk>*{pointer-events:none!important}
 :root{--h:100vh}
 section{height:calc(var(--h)*1.5);pointer-events:none}
 #giris{height:calc(var(--h)*2.35)}
@@ -43,6 +45,7 @@ label{display:block;font-weight:700;margin:.5em 0 .2em}
 input,select{width:100%;font:400 20px/1.2 Grenze,Georgia,serif;color:#241312;background:#f0e6cf;border:0;border-radius:3px;min-height:48px;padding:10px 12px;appearance:none}
 select{background-image:linear-gradient(45deg,#0000 50%,#241312 0),linear-gradient(-45deg,#0000 50%,#241312 0);background-size:7px 7px;background-position:calc(100% - 21px) 21px,calc(100% - 14px) 21px;background-repeat:no-repeat;padding-right:40px}
 form button{margin-top:16px;width:100%}
+#ilNot{margin:.3em 0 0;font-size:.86em;opacity:.8}
 .dug{display:flex;flex-wrap:wrap;gap:10px}
 .dug button{flex:1 1 auto}
 #ufuk{position:fixed;z-index:4;inset:auto 0 0 0;padding:0 20px calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;padding-top:90px;background:linear-gradient(#0000,#160c12e6 62%)}
@@ -65,6 +68,6 @@ form button{margin-top:16px;width:100%}
 #yil{position:fixed;z-index:3;inset:auto 0 0 0;margin:0 auto;max-width:none;padding:16vh 20px calc(env(safe-area-inset-bottom,0px) + 7vh);background:linear-gradient(#0000,#160c12b8 72%);text-align:center;font-weight:700;font-size:clamp(27px,7vw,40px);line-height:1.15;text-shadow:0 1px 14px #000c,0 0 3px #000a;pointer-events:none}
 #yil:empty{display:none}
 #yil.say{font-size:clamp(46px,14vw,84px);line-height:1;font-variant-numeric:tabular-nums}
-.glyok canvas,.glyok header,.glyok #form{display:none}
+.glyok canvas,.glyok header,.glyok #form,.glyok #son{display:none!important}
 .glyok section{height:auto!important;min-height:100vh;display:flex;align-items:flex-end}
 .glyok .card{position:static;height:auto;width:100%;max-width:620px;margin:0 auto;padding:22px 20px 26px;background:var(--b)}

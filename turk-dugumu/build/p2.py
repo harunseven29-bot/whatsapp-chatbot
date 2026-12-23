@@ -46,9 +46,10 @@ def p2():
     stamp(a,st,56,12)
     # bozkurt + insan
     stamp(a,kurt(),0,100)
-    man=svg(46,104,'''<path fill="{walnut}" d="M13 84 h9 v10 h-12z M25 84 h9 l3 10 h-12z"/><path fill="{madder}" d="M12 28 L34 28 L38 84 L8 84Z"/><path fill="{weld}" d="M8 78 h30 v4 h-30z M10 54 h27 v4 h-27z"/><path fill="{ivory}" d="M21 28 h4 v26 h-4z M21 58 h4 v20 h-4z"/>
-    <path fill="{madder}" d="M13 28 L4 16 L-1 4 L4 2 L11 14 L20 28Z M32 28 L38 44 L36 56 L31 56 L32 44Z"/><path fill="{rose}" d="M-1 -4 h5 v7 h-5z M31 56 h5 v5 h-5z M17 12 h12 v14 h-12z"/>
-    <path fill="{walnut}" d="M25 10 h6 v26 h-4 v-14z M17 21 h5 v2 h-5z M19 15 h2 v2 h-2z"/><path fill="{turq}" d="M14 12 L16 2 L23 -5 L30 2 L32 12Z"/><path fill="{ivory}" d="M13 10 h20 v4 h-20z"/>''','-3 -8 46 104')
+    # Bilge Kağan yasta: baş eğik, el göğüste
+    man=svg(46,104,'''<path fill="{walnut}" d="M13 84 h9 v10 h-12z M25 84 h9 l3 10 h-12z"/><path fill="{madder}" d="M12 29 Q22 25 34 29 L38 84 L8 84Z"/><path fill="{weld}" d="M8 78 h30 v4 h-30z M10 58 h27 v4 h-27z"/><path fill="{ivory}" d="M19 30 h4 v28 h-4z M19 62 h4 v16 h-4z"/>
+    <path fill="{maroon}" d="M31 29 Q39 36 39 48 L34 52 L17 47 L17 41 L31 43Z"/><path fill="{madder}" d="M32 29 Q38 36 38 47 L34 50 L18 45.500 L18 42 L32 44.500Z"/><path fill="{rose}" d="M12 40 h6 v6 h-5z"/>
+    <g transform="rotate(-24 24 27) translate(-2 2)"><path fill="{rose}" d="M17 12 h12 v14 h-12z M15 18 h3 v3 h-3z"/><path fill="{walnut}" d="M25 10 h6 v24 h-4 v-12z M17 21.500 h6 v2 h-6z M18 16 h3 v1.300 h-3z"/><path fill="{turq}" d="M14 12 L16 2 L23 -5 L30 2 L32 12Z"/><path fill="{ivory}" d="M13 10 h20 v4 h-20z"/></g>''','-3 -8 46 104')
     stamp(a,outline(pad(man),'navy'),146,72)
     # TÜRK
     a[206:]=IX['madder']; stamp(a,strip(196,5,'navy','ivory'),0,206); a[205]=IX['ivory'];a[211]=IX['ivory']
